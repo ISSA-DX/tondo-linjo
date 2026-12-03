@@ -156,6 +156,10 @@ tbody tr.fade{animation:rise .45s both}
 td.d{white-space:nowrap;font-weight:600}
 .pill{display:inline-block;font-size:13px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .pill.open{background:var(--gold);color:#0b1f17}
+.dates-venir{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px)}
+.dates-venir h3{font-size:20px;margin-bottom:8px}
+.dates-venir p{margin:0 0 12px}
+.dates-venir .btn{margin-top:6px}
 .meter{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:15px;color:var(--soft)}
 .meter i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .meter b{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
@@ -369,6 +373,7 @@ a.pill{text-decoration:none;cursor:pointer;white-space:nowrap}a.pill:hover{backg
     <div class="ar rise" lang="ar">لبيك اللهم عمرة</div>
     <h1 class="rise" style="animation-delay:.12s">Votre Omra, préparée avec soin de Bamako à La Mecque</h1>
     <p class="rise" style="animation-delay:.24s">Une agence malienne qui vous accompagne de l'inscription au retour : hôtels nommés dans le contrat, encadrants formés, formation aux rites en bambara et en français.</p>
+    <p class="rise" style="animation-delay:.30s">Tondo Linjo — « La Source » en songhaï, langue du Mali.</p>
     <div class="cta rise" style="animation-delay:.36s"><a class="btn gold" href="#devis">Recevoir mon devis gratuit</a><a class="btn ghost" href="#offres">En groupe ou seul ?</a></div>
     <div class="facts rise" style="animation-delay:.48s"><span>Devis gratuit sous <b data-count="24">24</b> h</span><span>En groupe <b>ou</b> en individuel</span><span><b>1</b> encadrant / <b data-count="15">15</b> pèlerins</span></div>
   </div>
@@ -455,17 +460,25 @@ a.pill{text-decoration:none;cursor:pointer;white-space:nowrap}a.pill:hover{backg
     <div class="rv">
       <h2>Prochains départs</h2>
       <p class="lead">Départs de groupe depuis Bamako, Médine puis La Mecque. En formule individuelle, vous choisissez vos dates toute l’année, hors saison du Hadj.</p>
-      <div class="chips" id="dF" style="margin-top:20px"></div>
-      <div class="scroll"><table>
-        <thead><tr><th>Période</th><th>Saison</th><th>Niveaux</th><th></th></tr></thead>
-        <tbody id="dates"></tbody>
-      </table></div>
-      <p class="note">Calendrier indicatif. La pré-inscription est gratuite : elle vous donne la priorité sur les places et le premier devis daté.</p>
+      <div class="dates-venir rv">
+        <h3>Dates à venir</h3>
+        <p><b>Pré-inscription ouverte et gratuite.</b></p>
+        <p>Les prochaines dates de départ en groupe seront annoncées ici. La pré-inscription est gratuite : elle vous donne la priorité sur les places et le premier devis daté.</p>
+        <a class="btn gold" href="#devis">Me pré-inscrire gratuitement</a>
+      </div>
     </div>
     <div class="rv">
       <h2>Préparer son dossier</h2>
       <div class="meter"><i><b id="mFill"></b></i><span id="mTxt">0 sur 6 prêts</span></div>
-      <ul class="checklist" id="docs"></ul>
+      <ul class="checklist" id="docs">
+        <li><label for="doc0"><input type="checkbox" id="doc0"><span>Passeport valable 6 mois après le retour</span></label></li>
+        <li><label for="doc1"><input type="checkbox" id="doc1"><span>2 photos d’identité sur fond blanc</span></label></li>
+        <li><label for="doc2"><input type="checkbox" id="doc2"><span>Vaccin contre la méningite ACYW, au moins 10 jours avant l’arrivée</span></label></li>
+        <li><label for="doc3"><input type="checkbox" id="doc3"><span>Carnet de fièvre jaune</span></label></li>
+        <li><label for="doc4"><input type="checkbox" id="doc4"><span>Certificat médical après 65 ans ou en cas de maladie chronique</span></label></li>
+        <li><label for="doc5"><input type="checkbox" id="doc5"><span>Acompte de 30 % à l’inscription</span></label></li>
+      </ul>
+      <p class="note">Tondo Linjo vérifie chaque document avec vous, pièce par pièce, avant le départ.</p>
     </div>
   </div>
 </section>
@@ -529,7 +542,16 @@ a.pill{text-decoration:none;cursor:pointer;white-space:nowrap}a.pill:hover{backg
 
 <footer class="band" style="padding-block:36px">
   <div class="wrap foot">
-    <span class="brand" style="color:#efe8d6">TONDO LINJO</span>
+    <div>
+      <span class="brand" style="color:#efe8d6">TONDO LINJO</span>
+      <p style="margin:8px 0 0;max-width:520px">Tondo Linjo — « La Source » en songhaï, langue du Mali : une agence de Bamako qui accompagne chaque pèlerin de l'inscription au retour.</p>
+    </div>
+    <div>
+      <p style="margin:0 0 6px"><b style="color:#efe8d6">Contact</b></p>
+      <p style="margin:0 0 4px">WhatsApp : numéro à venir</p>
+      <p style="margin:0 0 4px">Adresse à Bamako : à venir</p>
+      <p style="margin:0">Réseaux sociaux : @tondolinjo</p>
+    </div>
     <span>Agence de voyages Omra · Bamako, Mali</span>
     <span>© 2026 TONDO LINJO</span>
   </div>
@@ -627,20 +649,7 @@ document.querySelectorAll('.sbtn').forEach((b,i)=>b.addEventListener('click',()=
 showStep(0);
 if(!reduce){const trackIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&cur===0){auto=setInterval(()=>showStep((cur+1)%steps.length),4200);trackIO.disconnect();}},{threshold:.5});trackIO.observe($('track'));}
 
-/* Départs */
-const ALL=['Essentielle','Confort','Premium'];
-const dates=[
- {d:'Fin juillet 2027',s:'Premier départ',g:['Essentielle','Confort'],st:'Pré-inscription ouverte',q:'tot'},
- {d:'Août 2027',s:'Vacances d’été',g:['Essentielle','Confort'],st:'Pré-inscription ouverte',q:'vacances'},
- {d:'Septembre 2027',s:'Rabi al-Awwal',g:ALL,st:'Bientôt',q:'vacances'},
- {d:'Octobre 2027',s:'Automne',g:ALL,st:'Bientôt',q:'tot'},
- {d:'Déc. 2027 – févr. 2028',s:'Rajab à Ramadan',g:ALL,st:'Bientôt',q:'rajab'}
-];
-let filt='Tous';
-$('dF').innerHTML=['Tous',...ALL].map(f=>`<button type="button" class="chip" data-f="${f}">${f}</button>`).join('');
-const renderDates=()=>{$('dF').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));const rows=dates.filter(x=>filt==='Tous'||x.g.includes(filt));$('dates').innerHTML=rows.map((x,i)=>`<tr class="fade" style="animation-delay:${i*.06}s"><td class="d">${x.d}</td><td>${x.s}</td><td>${x.g.join(', ')}</td><td><a class="pill${x.st.startsWith('Pré')?' open':''}" href="#devis" data-q="${x.q}">${x.st.startsWith('Pré')?'Me pré-inscrire':'Être prévenu'}</a></td></tr>`).join('');
- $('dates').querySelectorAll('[data-q]').forEach(a=>a.addEventListener('click',()=>{q.quand=a.dataset.q;if(!q.mode)q.mode='groupe';renderQuiz();}));};
-$('dF').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;renderDates();}));renderDates();
+/* Départs : aucune date affichée — les dates de départ seront annoncées ici quand elles seront fixées. La pré-inscription reste ouverte et gratuite (voir la carte « Dates à venir »). */
 
 /* Dossier */
 const docs=['Passeport valable 6 mois après le retour','2 photos d’identité sur fond blanc','Vaccin contre la méningite ACYW, au moins 10 jours avant l’arrivée','Carnet de fièvre jaune','Certificat médical après 65 ans ou en cas de maladie chronique','Acompte de 30 % à l’inscription'];
