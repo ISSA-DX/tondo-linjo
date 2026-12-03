@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TONDO LINJO Omra</title>
+<meta name="description" content="TONDO LINJO, agence de voyages Omra à Bamako : Omra en groupe ou en individuel, devis gratuit et daté sous 24 h, accompagnement de l'inscription au retour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Jost:wght@400;500;600&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, recueilli et chaleureux : un voyage sacré, pas une promo
+   IDEA la nuit à La Mecque vue d'en haut : la Kaaba au centre, les pèlerins en tawaf autour
+   PICTURE scène 3D interactive plein écran (glisser pour tourner, toucher pour une onde de lumière)
+   COLOUR vert profond #0E3B2E dominant, or #C9A24A en accent, crème #FAF6EC pour les sections claires
+   TYPE Cinzel (le logo) pour les titres, Jost pour le texte, Amiri pour l'arabe
+   LAYOUT écran 1 : scène pleine largeur, titre en bas à gauche ; ensuite bandes pleine largeur ; mobile : tout empilé */
+:root{color-scheme:light dark;--bg:light-dark(#FAF6EC,#0a2219);--ink:light-dark(#10231c,#efe8d6);--soft:light-dark(#4b5c54,#b7c2b8);--card:light-dark(#ffffff,#0f2f24);--line:light-dark(#e4dcc6,#1d4537);--green:#0E3B2E;--deep:#071a13;--gold:#C9A24A;--gold2:light-dark(#8a6820,#d9b865);--cream:#efe8d6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--soft);max-width:62ch;margin-top:14px}
+.green{background:var(--green);color:var(--cream)}
+.green .lead{color:#c3cbbf}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold);z-index:30}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);color:var(--cream);transition:background .3s,padding .3s}
+.nav.solid{background:rgba(7,26,19,.92);backdrop-filter:blur(8px);padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;font-size:18px;white-space:nowrap}
+.brand svg{transition:transform .6s}
+.brand:hover svg{transform:rotate(-8deg) scale(1.08)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.links a.on{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Jost,sans-serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn.gold{background:var(--gold);color:#0b1f17}
+.btn.gold::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.gold:hover::before{transform:translateX(120%)}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(201,162,74,.8)}
+.btn:active{transform:translateY(0) scale(.98)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{position:relative;min-height:min(100svh,900px);padding-top:96px;background:radial-gradient(120% 80% at 70% 30%,#14503e 0%,#0a2a20 45%,#05140e 100%);color:var(--cream);display:grid;align-items:end;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#scene.drag{cursor:grabbing}
+.hero-copy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,8vh,88px);max-width:880px;pointer-events:none}
+.hero-copy a{pointer-events:auto}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,38,29,.92) 0%,rgba(11,48,38,.72) 34%,rgba(14,59,46,.18) 62%,rgba(14,59,46,0) 78%),linear-gradient(0deg,#0b3026 0%,rgba(11,48,38,0) 22%),linear-gradient(180deg,rgba(9,38,29,.7) 0%,rgba(9,38,29,0) 18%)}
+.hero-copy .facts{display:inline-flex;gap:6px 22px;white-space:nowrap;padding:12px 18px;border-radius:14px;background:rgba(14,59,46,.55);border:1px solid rgba(201,162,74,.35)}
+.hero .btn.ghost{border-color:rgba(201,162,74,.8);background:rgba(14,59,46,.35)}
+.hero .btn.ghost:hover{background:rgba(201,162,74,.15)}
+.hero p{color:#e6dfcc}
+.ar{font-family:Amiri,serif;color:var(--gold);font-size:30px;line-height:1}
+.hero h1{font-size:clamp(36px,5.6vw,64px);margin:14px 0 18px}
+.hero p{font-size:18px;max-width:52ch;color:#d9d2bf}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15px;color:#cfc7b2}
+.facts b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.hint{position:absolute;right:max(5vw,16px);bottom:28px;z-index:2;font-size:14px;color:#cfc7b2;display:flex;align-items:center;gap:10px;pointer-events:none}
+.hint i{width:26px;height:40px;border:1.5px solid #cfc7b2;border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.marquee{background:var(--deep);color:var(--gold);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Amiri,serif;font-size:24px}
+.marquee div{display:inline-flex;gap:56px;padding-right:56px;animation:slide 40s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.switch{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:28px;position:relative}
+.switch button{border:0;background:none;padding:10px 22px;border-radius:999px;cursor:pointer;font-weight:600;position:relative;z-index:1;min-height:44px;transition:color .3s}
+.switch button[aria-pressed=true]{color:#0b1f17}
+.switch .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--gold);transition:transform .35s cubic-bezier(.3,.8,.3,1),width .35s}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;perspective:1200px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .25s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(201,162,74,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.offer:hover{box-shadow:0 24px 50px -28px rgba(7,26,19,.6);border-color:var(--gold)}
+.offer:hover::after{opacity:1}
+.offer.star{background:var(--green);color:var(--cream);border-color:var(--gold)}
+.offer.star .muted{color:#c3cbbf}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;color:#0b1f17;background:var(--gold);border-radius:999px;padding:3px 12px}
+.price{font-family:Cinzel,serif;font-size:clamp(28px,3vw,36px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font-family:Jost,sans-serif;font-size:14px;font-weight:500}
+.muted{color:var(--soft);font-size:15px}
+.offer ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;font-size:15.5px}
+.offer li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.offer li svg{margin-top:5px}
+.offer .btn{margin-top:auto}
+.offer:not(.star) .btn{background:transparent;color:var(--ink)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.calc h3{margin-bottom:6px}
+.field{margin-top:20px}
+.field>span{display:block;font-size:15px;font-weight:500;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px;font-weight:500;transition:border-color .2s,background .2s,color .2s}
+.chip[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#0b1f17}
+.step-in{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.step-in button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:22px}
+.step-in button:hover{background:var(--line)}
+.step-in output{min-width:44px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer;margin-top:14px;font-size:15.5px}
+.tog input{appearance:none;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;min-height:0;border:0;padding:0;flex:none;transition:background .25s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
+.tog input:checked{background:var(--gold)}
+.tog input:checked::after{transform:translateX(20px)}
+.tog input:disabled{opacity:.4}
+.result{background:var(--green);color:var(--cream);border-radius:16px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.total{font-family:Cinzel,serif;font-size:clamp(34px,4.4vw,52px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total small{font-family:Jost,sans-serif;font-size:16px}
+.sched{display:grid;gap:10px;margin-top:6px}
+.sched div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.sched i{grid-column:1/-1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.sched i b{display:block;height:100%;background:var(--gold);width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.sched span:last-of-type{white-space:nowrap;font-variant-numeric:tabular-nums}
+.perk{font-size:14.5px;color:#d9d2bf;min-height:1.6em}
+.promise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.pc{border:1px solid rgba(201,162,74,.35);border-radius:16px;padding:22px;transition:transform .3s,background .3s,border-color .3s;cursor:default}
+.pc:hover{transform:translateY(-6px);background:rgba(255,255,255,.05);border-color:var(--gold)}
+.pc svg{width:44px;height:44px;margin-bottom:12px}
+.pc svg .d{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.2s}
+.pc.in svg .d,.pc:hover svg .d{stroke-dashoffset:0}
+.pc h3{font-size:19px;margin-bottom:8px;color:#f3ead2}
+.pc p{color:#c3cbbf;font-size:15.5px}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px}
+.track::before,.track .fill{content:"";position:absolute;left:23px;right:calc(20% - 23px);top:23px;height:3px;background:var(--line);border-radius:2px}
+.track .fill{background:var(--gold);transform-origin:0 50%;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sbtn{background:none;border:0;padding:0 12px 0 0;text-align:left;cursor:pointer;position:relative;z-index:1}
+.sbtn .dot{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:Cinzel,serif;font-weight:700;color:var(--gold2);background:var(--bg);transition:background .3s,color .3s,transform .3s}
+.sbtn[aria-selected=true] .dot{background:var(--gold);color:#0b1f17;transform:scale(1.12)}
+.sbtn h3{font-size:18px;margin:14px 0 2px}
+.sbtn .when{font-size:14px;color:var(--gold2);font-weight:600}
+.panel{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);min-height:220px}
+.panel .big{font-family:Cinzel,serif;font-size:clamp(26px,3vw,34px)}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.panel li{display:grid;grid-template-columns:20px 1fr;gap:8px;animation:rise .5s both}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:500}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+tbody tr.fade{animation:rise .45s both}
+td.d{white-space:nowrap;font-weight:600}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill.open{background:var(--gold);color:#0b1f17}
+.meter{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:15px;color:var(--soft)}
+.meter i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter b{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.checklist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.checklist label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;cursor:pointer;transition:border-color .2s,transform .2s}
+.checklist label:hover{border-color:var(--gold);transform:translateX(4px)}
+.checklist input{appearance:none;width:24px;height:24px;border:2px solid var(--gold);border-radius:6px;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;transition:background .2s;min-height:0;padding:0}
+.checklist input:checked{background:var(--gold)}
+.checklist input:checked::after{content:"";width:6px;height:11px;border:solid #0b1f17;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checklist input:checked+span{color:var(--soft);text-decoration:line-through}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px;padding:18px 40px 18px 0;position:relative;transition:color .2s}
+summary:hover{color:var(--gold2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--gold2);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+.ans{overflow:hidden;transition:height .35s ease}
+.ans p{color:var(--soft);padding:0 0 18px;max-width:70ch}
+.dias{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cities button{border:1px solid rgba(201,162,74,.6);border-radius:999px;padding:8px 16px;font-size:15px;background:none;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+.cities button[aria-pressed=true]{background:var(--gold);color:#0b1f17}
+.map{position:relative;aspect-ratio:16/10;border-radius:18px;background:radial-gradient(90% 90% at 60% 40%,#14503e,#0a2a20);border:1px solid rgba(201,162,74,.3);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.route{fill:none;stroke:rgba(201,162,74,.35);stroke-width:2;stroke-dasharray:6 8;transition:stroke .3s,stroke-width .3s}
+.route.hot{stroke:var(--gold);stroke-width:3;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.city circle{fill:var(--cream);transition:r .3s}
+.city text{fill:var(--cream);font:500 15px Jost,sans-serif;paint-order:stroke;stroke:#0a2a20;stroke-width:4px}
+.city.hot circle{fill:var(--gold)}
+.ping{fill:none;stroke:var(--gold);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2s infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+form{display:grid;gap:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fl{position:relative;display:block}
+.fl input,.fl select,.fl textarea{font:16px Jost,sans-serif;padding:22px 14px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;width:100%;transition:border-color .2s}
+.fl textarea{min-height:120px;resize:vertical}
+.fl span{position:absolute;left:15px;top:17px;font-size:16px;color:var(--soft);pointer-events:none;transition:transform .2s,font-size .2s,top .2s}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--gold);outline:none}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span,.fl textarea:focus+span,.fl textarea:not(:placeholder-shown)+span,.fl select+span{top:6px;font-size:12.5px}
+.fl.bad input{border-color:#c0392b;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#ok{display:none;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:15.5px}
+#ok.show{display:block;animation:rise .5s both}
+.contact p{margin-top:10px}
+.contact b{white-space:nowrap}
+#top{position:fixed;right:18px;bottom:18px;z-index:25;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--green);color:var(--gold);cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;pointer-events:none}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+footer{background:var(--deep);color:#b7c2b8;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+@media(max-width:960px){.offers{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.promise{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.dias,.panel{grid-template-columns:minmax(0,1fr)}.sbtn h3{font-size:15px}.sbtn .when{display:none}}
+@media(max-width:760px){.hint{display:none}}
+.hero h1,.hero p{max-width:640px}
+@media(max-width:900px){.hero-copy .facts{white-space:normal;flex-wrap:wrap}}
+@media(max-width:600px){.promise{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}.hero{min-height:820px;padding-top:240px}.hero::before{background:linear-gradient(0deg,#0b3026 0%,rgba(11,48,38,.9) 45%,rgba(14,59,46,.35) 68%,rgba(14,59,46,0) 82%),linear-gradient(180deg,rgba(9,38,29,.7) 0%,rgba(9,38,29,0) 14%)}.hero-copy .facts{display:flex;white-space:normal}.hero h1{font-size:32px}.hero p{font-size:16px}.facts{gap:6px 18px}.sbtn h3{display:none}.track{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+body{background:#05140e}
+#scene{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;cursor:grab;touch-action:pan-y}
+#scene.drag{cursor:grabbing}
+main,footer{position:relative;z-index:1}
+.has3d .hero,.has3d .inter{pointer-events:none}
+.hero a,.inter a{pointer-events:auto}
+.light{background:var(--bg)}
+.has3d .hero{background:transparent}
+.marquee{background:#0b3026;border-top:1px solid rgba(201,162,74,.35);border-bottom:1px solid rgba(201,162,74,.2)}
+body:not(.has3d) .inter,body:not(.has3d) #scene{display:none}
+.has3d .green,.green{background:radial-gradient(120% 70% at 50% 0%,#15503f 0%,#0E3B2E 52%,#0b3026 100%)}
+.inter{min-height:86vh;display:grid;align-items:end;padding:0 max(5vw,16px) clamp(40px,8vh,80px);color:var(--cream)}
+.inter-copy{max-width:560px;background:linear-gradient(180deg,rgba(14,59,46,.72),rgba(5,20,14,.72));border:1px solid rgba(201,162,74,.4);border-radius:18px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(3px)}
+.inter-copy h2{margin:8px 0 12px}
+.inter-copy p{color:#d9d2bf}
+.lapbox{margin-top:18px;font-size:17px;color:#d9d2bf}
+.lapbox b{font-family:Cinzel,serif;font-size:40px;color:var(--gold);display:inline-block;min-width:1ch;text-align:center;vertical-align:-6px;font-variant-numeric:tabular-nums}
+#nuit{justify-items:end}
+@media(max-width:600px){.inter{min-height:92vh}#nuit{justify-items:stretch}}
+/* effets de lumière CSS */
+.light{background:radial-gradient(560px circle at var(--px,-999px) var(--py,-999px),rgba(243,196,107,.07),transparent 62%),radial-gradient(1200px 420px at 50% 0,rgba(243,196,107,.07),transparent 70%),var(--bg)}
+h2,.calc h3{--hc:var(--ink)}
+.green h2,.inter h2,.hero h2,.result h3{--hc:#efe8d6}
+.in h2,h2.in,.in.calc h3{background-image:linear-gradient(100deg,var(--hc) 42%,#e9c46f 50%,var(--hc) 58%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.2s .2s cubic-bezier(.3,.6,.3,1) both}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.offer.star{border:1px solid rgba(201,162,74,.7);background:radial-gradient(140% 60% at 50% 0%,#17543f,#0E3B2E 60%);box-shadow:0 24px 50px -30px rgba(7,26,19,.8),inset 0 1px 0 rgba(243,196,107,.35)}
+.offer.star:hover{border-color:var(--gold)}
+
+.hero .btn.gold{box-shadow:0 12px 34px -14px rgba(243,196,107,.75)}
+.green{position:relative}
+.green::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.25) 20%,#ffe39a 50%,rgba(201,162,74,.25) 80%,transparent);}
+@keyframes sweep{from{background-position:200% 0}to{background-position:-200% 0}}
+.inter-copy{box-shadow:inset 0 1px 0 rgba(243,196,107,.22),0 30px 60px -40px rgba(0,0,0,.6)}
+.pc{box-shadow:inset 0 1px 0 rgba(243,196,107,.18)}
+.result{box-shadow:inset 0 1px 0 rgba(243,196,107,.25),0 22px 44px -32px rgba(14,59,46,.55)}
+form{box-shadow:0 22px 44px -34px rgba(0,0,0,.45)}
+.inter-copy{position:relative;overflow:hidden}
+
+.result{position:relative;overflow:hidden;background:radial-gradient(130% 70% at 50% 0%,#17543f,#0E3B2E 65%)}
+.pc{position:relative;overflow:hidden}
+.pc::after{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--px,50%) var(--py,-60%),rgba(243,196,107,.12),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pc:hover::after{opacity:1}
+.sbtn[aria-selected=true] .dot{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 18%,transparent),0 6px 18px -6px rgba(243,196,107,.6)}
+.lapbox b{text-shadow:0 0 14px rgba(243,196,107,.5)}
+.ar{text-shadow:0 0 16px rgba(201,162,74,.35)}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.marquee{position:relative}
+.marquee span{text-shadow:none}
+.route.hot{filter:drop-shadow(0 0 4px rgba(243,196,107,.6))}
+#plane{fill:#ffe1a3;filter:drop-shadow(0 0 5px rgba(243,196,107,.9))}
+@media(prefers-reduced-motion:reduce){.in h2,h2.in{background:none;-webkit-text-fill-color:currentColor}}
+/* menu */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;padding:0 max(3vw,12px);background:none!important;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.nav.hide{transform:translateY(calc(-100% - 20px))}
+.nav{display:block}
+.navbar{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:14px;padding:7px 7px 7px 16px;border-radius:999px;background:rgba(11,48,38,.5);border:1px solid rgba(201,162,74,.32);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(243,196,107,.18),0 18px 40px -26px rgba(0,0,0,.7);transition:background .3s,border-color .3s}
+.nav.solid{padding-block:0}
+.nav.solid .navbar{background:rgba(9,38,29,.88);border-color:rgba(201,162,74,.45)}
+.brand{gap:10px;color:var(--cream)}
+.bn{display:grid;line-height:1.1}
+.bn b{font-family:Cinzel,serif;font-size:17px;letter-spacing:.08em}
+.bn small{font:500 13px Jost,sans-serif;color:#cdbf9f;letter-spacing:0}
+.links{position:relative;display:flex;gap:2px;margin-left:auto;padding:4px;border-radius:999px;flex-wrap:nowrap}
+.links a{position:relative;z-index:1;padding:9px 14px;border-radius:999px;font-size:15px;opacity:1;color:#d9d2bf;white-space:nowrap;transition:color .25s}
+.links a::after{display:none}
+.links a:hover,.links a.on{color:#ffe2a3}
+.ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:rgba(201,162,74,.16);border:1px solid rgba(201,162,74,.45);opacity:0;transition:transform .35s cubic-bezier(.3,.8,.3,1),width .35s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.nav-cta{min-height:44px;padding:0 18px 0 20px;margin-left:6px}
+.nav-cta svg{transition:transform .25s}
+.nav-cta:hover svg{transform:translateX(3px)}
+.burger{display:none!important;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,74,.5);background:rgba(14,59,46,.6);cursor:pointer;position:relative;flex:none}
+.burger i{position:absolute;left:13px;right:13px;height:1.8px;border-radius:1px;background:var(--cream);transition:transform .35s,opacity .25s,top .35s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:1fr auto;padding:110px max(6vw,20px) max(28px,env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 0%,#15503f,#0E3B2E 55%,#0a2c22);color:var(--cream);opacity:0;visibility:hidden;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .6s cubic-bezier(.6,.1,.2,1),opacity .3s,visibility 0s .6s}
+.menu.open{opacity:1;visibility:visible;clip-path:circle(150% at calc(100% - 44px) 40px);transition:clip-path .6s cubic-bezier(.6,.1,.2,1),opacity .2s}
+.mlinks{display:grid;align-content:start;gap:4px}
+.mlinks a{font-family:Cinzel,serif;font-size:clamp(28px,8vw,40px);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(201,162,74,.2);opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s,color .2s}
+.menu.open .mlinks a{opacity:1;transform:none;transition-delay:var(--d)}
+.mlinks a:hover,.mlinks a:focus-visible{color:var(--gold)}
+.mfoot{display:grid;gap:12px;justify-items:start;padding-top:20px}
+.mfoot p{color:#d9d2bf}
+.mfoot b{white-space:nowrap}
+body.lock{overflow:hidden}
+@media(max-width:1120px){.bn small{display:none}.links a{padding:9px 10px;font-size:14.5px}.nav-cta{padding:0 14px 0 16px}}
+@media(max-width:880px){.navbar{flex-wrap:wrap;border-radius:24px;row-gap:2px;padding:7px 7px 5px 16px}.nav-cta{margin-left:auto}.links{order:3;width:100%;margin:0 0 0 -10px;width:calc(100% + 3px);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.links::-webkit-scrollbar{display:none}.links a{flex:none}html{scroll-padding-top:120px}}
+@media(max-width:600px){.nav{inset:10px 0 auto}.bn small{display:none}.navbar{padding:6px 6px 4px 14px}.nav-cta{min-height:40px;padding:0 14px;font-size:15px}.bn b{font-size:15px}.links a{font-size:14px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.menu,.menu.open{clip-path:none}}
+/* menu : plus lisible, aux couleurs de la marque */
+.navbar{background:rgba(14,59,46,.78);border:1px solid rgba(201,162,74,.55);box-shadow:inset 0 1px 0 rgba(243,196,107,.22),0 14px 34px -16px rgba(7,26,19,.55)}
+.nav.solid .navbar{background:#0E3B2E;border-color:rgba(201,162,74,.7)}
+.bn b{color:#f4ecd8}
+.bn small{color:#d9b865}
+.links a{color:#efe8d6;font-weight:500;font-size:15.5px;letter-spacing:.01em}
+.links a:hover{color:#ffffff}
+.links a.on{color:#efe8d6}
+.links a.at,.links a.at:hover{color:#0E3B2E}
+.ind{background:#efe8d6;border:1px solid #efe8d6;box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}
+.links a:not(.at):hover{background:rgba(239,232,214,.1)}
+.nav-cta{box-shadow:0 6px 18px -8px rgba(201,162,74,.8)}
+@media(max-width:1120px){.links a{font-size:14.5px}}
+@media(max-width:600px){.links a{font-size:14px}}
+
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;max-width:720px}
+.mode{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;cursor:pointer;display:grid;gap:4px;transition:border-color .25s,background .25s,transform .25s}
+.mode b{font-size:18px}.mode span{font-size:14.5px;color:var(--soft)}
+.mode:hover{transform:translateY(-2px);border-color:var(--gold)}
+.mode[aria-pressed=true]{border-color:var(--gold);background:var(--green);color:var(--cream)}.mode[aria-pressed=true] span{color:#d9d2bf}
+.ask{font-family:Cinzel,serif;font-size:22px;letter-spacing:.5px}
+.ask small{display:block;font-family:Jost,sans-serif;font-size:14px;letter-spacing:0;color:var(--soft);margin-top:2px}
+.offer.star .ask small{color:#c3cbbf}
+.why{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:28px;padding:22px 24px;border:1px dashed var(--gold);border-radius:18px;background:var(--card)}
+.why svg{width:44px;height:44px}.why h3{font-size:19px;margin-bottom:6px}.why p{font-size:15.5px;color:var(--soft)}
+.kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.reco{font-family:Cinzel,serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.rwhy{font-size:15px;color:#d9d2bf}
+.rlist{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.rlist li{display:grid;grid-template-columns:20px 1fr;gap:8px}.rlist li svg{margin-top:5px}
+.perks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#d9d2bf}
+.prog{display:grid;gap:6px;font-size:13.5px;color:#d9d2bf}
+.prog i{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.prog b{display:block;height:100%;width:0;background:var(--gold);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.result .wa{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.result .alt{color:var(--cream);text-align:center;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+a.pill{text-decoration:none;cursor:pointer;white-space:nowrap}a.pill:hover{background:var(--gold);color:#0b1f17}
+#waf{position:fixed;left:18px;bottom:18px;z-index:25;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:transform .25s}
+#waf:hover{transform:translateY(-3px)}
+@media(max-width:700px){.modes{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.why svg{display:none}#waf span{display:none}#waf{padding:14px}}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Scène 3D de la Mosquée sacrée de La Mecque la nuit : la Kaaba, les pèlerins en tawaf, les portiques, les minarets et la tour de l'horloge. Glissez pour faire tourner, touchez pour une onde de lumière."></canvas>
+<div id="bar"></div>
+<header class="nav" id="nav">
+  <div class="navbar">
+    <a class="brand" href="#accueil" aria-label="TONDO LINJO, accueil"><svg width="30" height="33" viewBox="0 0 200 220" aria-hidden="true"><path d="M22 214V112Q22 44 100 12Q178 44 178 112V214" fill="none" stroke="#C9A24A" stroke-width="12"/><circle cx="100" cy="80" r="20" fill="#C9A24A"/><circle cx="109" cy="73" r="18" fill="#0E3B2E"/><path d="M58 140L96 128L144 138V188L106 200L58 190Z" fill="#111"/><path d="M58 148L106 158L144 146V154L106 166L58 156Z" fill="#C9A24A"/></svg><span class="bn"><b>TONDO LINJO</b><small>Voyages Omra · Bamako</small></span></a>
+    <nav class="links" id="links" aria-label="Navigation principale"><span class="ind" id="ind" aria-hidden="true"></span><a href="#offres">Nos offres</a><a href="#devis">Mon devis</a><a href="#engagements">Engagements</a><a href="#parcours">Parcours</a><a href="#departs">Départs</a><a href="#faq">Questions</a></nav>
+    <a class="btn gold nav-cta" href="#devis">Devis gratuit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="mlinks" aria-label="Menu mobile"><a href="#offres" style="--d:0.08s">Nos offres</a><a href="#devis" style="--d:0.13s">Mon devis</a><a href="#engagements" style="--d:0.18s">Engagements</a><a href="#parcours" style="--d:0.23s">Parcours</a><a href="#departs" style="--d:0.28s">Départs</a><a href="#faq" style="--d:0.33s">Questions</a><a href="#contact" style="--d:0.38s">Contact</a></nav>
+  <div class="mfoot">
+    <span class="ar" lang="ar">لبيك اللهم عمرة</span>
+    <p>WhatsApp et téléphone : <b>+223 70 00 00 00</b></p>
+    <a class="btn gold" href="#devis">Recevoir mon devis gratuit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</div>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="hero-copy">
+    <div class="ar rise" lang="ar">لبيك اللهم عمرة</div>
+    <h1 class="rise" style="animation-delay:.12s">Votre Omra, préparée avec soin de Bamako à La Mecque</h1>
+    <p class="rise" style="animation-delay:.24s">Une agence malienne qui vous accompagne de l'inscription au retour : hôtels nommés dans le contrat, encadrants formés, formation aux rites en bambara et en français.</p>
+    <div class="cta rise" style="animation-delay:.36s"><a class="btn gold" href="#devis">Recevoir mon devis gratuit</a><a class="btn ghost" href="#offres">En groupe ou seul ?</a></div>
+    <div class="facts rise" style="animation-delay:.48s"><span>Devis gratuit sous <b data-count="24">24</b> h</span><span>En groupe <b>ou</b> en individuel</span><span><b>1</b> encadrant / <b data-count="15">15</b> pèlerins</span></div>
+  </div>
+  <div class="hint"><i></i>Glissez la scène, touchez pour une onde</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>لبيك اللهم لبيك</span><span>Labbayk Allahumma labbayk</span><span>لبيك لا شريك لك لبيك</span><span>TONDO LINJO · Omra</span><span>لبيك اللهم لبيك</span><span>Labbayk Allahumma labbayk</span><span>لبيك لا شريك لك لبيك</span><span>TONDO LINJO · Omra</span></div></div>
+
+<section class="band light" id="offres">
+  <div class="wrap">
+    <h2 class="rv">Deux façons de partir, un même sérieux</h2>
+    <p class="lead rv">Partez avec un groupe accompagné à dates fixes, ou seul, à vos dates, avec un voyage construit pour vous. Vol, visa et services Nusuk, assurance, transferts et préparation aux rites sont compris dans chaque formule.</p>
+    <div class="modes rv">
+      <button type="button" class="mode" data-m="groupe" aria-pressed="true"><b>En groupe</b><span>Dates fixes, encadrant du départ au retour</span></button>
+      <button type="button" class="mode" data-m="individuel" aria-pressed="false"><b>En individuel</b><span>Vos dates, guide local et assistance 24 h/24</span></button>
+    </div>
+    <div class="offers" id="offerList"></div>
+    <div class="why rv">
+      <svg viewBox="0 0 44 44" fill="none" stroke="#C9A24A" stroke-width="2" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M22 13v10l6 4"/></svg>
+      <div><h3>Pourquoi aucun prix n'est affiché ?</h3><p>Le prix d'une Omra change avec la période : billets et hôtels coûtent beaucoup plus cher au Ramadan qu'en basse saison. Un prix affiché serait faux quelques semaines plus tard. Nous préférons vous remettre un <b>devis daté, détaillé poste par poste et valable 7 jours</b> : le prix que vous lisez est celui que vous payez.</p></div>
+      <a class="btn gold" href="#devis">Recevoir mon devis</a>
+    </div>
+
+    <div class="calc rv" id="devis">
+      <div>
+        <h3>Votre devis en 4 questions</h3>
+        <p class="muted">Gratuit et sans engagement. Un conseiller vous envoie votre devis daté sous 24 h, sur WhatsApp ou par téléphone.</p>
+        <div class="field"><span>1. Pour qui est cette Omra ?</span><div class="chips" id="qQui"></div></div>
+        <div class="field"><span>2. Comment voulez-vous partir ?</span><div class="chips" id="qMode"></div></div>
+        <div class="field"><span>3. Quand souhaitez-vous partir ?</span><div class="chips" id="qQuand"></div></div>
+        <div class="field"><span>4. Quel niveau de confort ?</span><div class="chips" id="qNiv"></div></div>
+        <div class="field" style="display:flex;flex-wrap:wrap;gap:24px">
+          <div><span style="display:block;font-size:15px;font-weight:500;margin-bottom:8px">Nombre de pèlerins</span><div class="step-in"><button type="button" data-k="nb" data-d="-1" aria-label="Un pèlerin de moins">−</button><output id="oNb">1</output><button type="button" data-k="nb" data-d="1" aria-label="Un pèlerin de plus">+</button></div></div>
+        </div>
+        <label class="tog" for="qAbroad"><input type="checkbox" id="qAbroad"> Je vis à l'étranger (paiement et suivi à distance)</label>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="prog"><i><b id="pFill"></b></i><span id="pTxt">Demande complète à 0 %</span></div>
+        <span class="kicker">Notre conseil pour vous</span>
+        <div class="reco" id="rReco">Répondez aux questions</div>
+        <p class="rwhy" id="rWhy">Nous vous orientons vers la formule qui vous correspond, puis nous calculons votre prix aux dates choisies.</p>
+        <ul class="rlist" id="rList"></ul>
+        <div class="perks"><span>✓ Devis daté sous 24 h</span><span>✓ Paiement en 3 fois</span><span>✓ Sans engagement</span></div>
+        <a class="btn gold wa" id="rWa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Recevoir mon devis sur WhatsApp</a>
+        <a class="alt" href="#contact" id="rCall">Je préfère être rappelé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band green" id="engagements">
+  <div class="wrap">
+    <h2 class="rv">La parole tenue</h2>
+    <p class="lead rv">Nous préférons une promesse vérifiable à une belle phrase. Voici ce que nous écrivons dans votre contrat.</p>
+    <div class="promise">
+      <div class="pc rv"><svg viewBox="0 0 44 44" fill="none" stroke="#C9A24A" stroke-width="2" aria-hidden="true"><path class="d" d="M8 38V18L22 8l14 10v20H8zM17 38V27h10v11"/></svg><h3>Hôtel nommé</h3><p>Le nom de l'hôtel et sa distance du Haram figurent dans le contrat. S'il change pour moins bien, nous remboursons la différence.</p></div>
+      <div class="pc rv"><svg viewBox="0 0 44 44" fill="none" stroke="#C9A24A" stroke-width="2" aria-hidden="true"><path class="d" d="M15 18a5 5 0 1 0 0-.1M29 18a5 5 0 1 0 0-.1M6 36c1-6 5-9 9-9s8 3 9 9M20 36c1-6 5-9 9-9s8 3 9 9"/></svg><h3>Encadrement réel</h3><p>Un encadrant pour 15 pèlerins au plus, un guide religieux par groupe, une encadrante dans chaque groupe mixte.</p></div>
+      <div class="pc rv"><svg viewBox="0 0 44 44" fill="none" stroke="#C9A24A" stroke-width="2" aria-hidden="true"><path class="d" d="M6 10h13c2 0 3 1 3 3v23c0-2-1-3-3-3H6zM38 10H25c-2 0-3 1-3 3v23c0-2 1-3 3-3h13z"/></svg><h3>Préparation sérieuse</h3><p>Trois séances avant le départ : les rites, la vie sur place et l'application Nusuk, en bambara et en français.</p></div>
+      <div class="pc rv"><svg viewBox="0 0 44 44" fill="none" stroke="#C9A24A" stroke-width="2" aria-hidden="true"><path class="d" d="M22 6l14 6v10c0 9-6 14-14 16C14 36 8 31 8 22V12zM16 22l4 4 8-8"/></svg><h3>Argent protégé</h3><p>Vos acomptes sont placés sur un compte séparé. Paiement en trois fois, reçu remis à chaque versement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="inter" id="tawaf">
+  <div class="inter-copy rv">
+    <div class="ar" lang="ar">سبعة أشواط</div>
+    <h2>Sept tours autour de la Maison</h2>
+    <p>Le tawaf se fait en sept tours autour de la Kaaba, dans le sens inverse des aiguilles d'une montre. Suivez la lumière dorée : elle fait les sept tours devant vous.</p>
+    <div class="lapbox" aria-live="off">Tour <b id="lap">1</b> sur 7</div>
+  </div>
+</section>
+
+<section class="band light" id="parcours">
+  <div class="wrap">
+    <h2 class="rv">Accompagné à chaque étape</h2>
+    <p class="lead rv">Touchez une étape pour voir ce que nous faisons pour vous, de la première visite à l'appel de suivi après le retour.</p>
+    <div class="track rv" role="tablist" aria-label="Étapes du parcours" id="track"><span class="fill" id="fill"></span></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band light" id="departs" style="padding-top:0">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Prochains départs</h2>
+      <p class="lead">Départs de groupe depuis Bamako, Médine puis La Mecque. En formule individuelle, vous choisissez vos dates toute l’année, hors saison du Hadj.</p>
+      <div class="chips" id="dF" style="margin-top:20px"></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Période</th><th>Saison</th><th>Niveaux</th><th></th></tr></thead>
+        <tbody id="dates"></tbody>
+      </table></div>
+      <p class="note">Calendrier indicatif. La pré-inscription est gratuite : elle vous donne la priorité sur les places et le premier devis daté.</p>
+    </div>
+    <div class="rv">
+      <h2>Préparer son dossier</h2>
+      <div class="meter"><i><b id="mFill"></b></i><span id="mTxt">0 sur 6 prêts</span></div>
+      <ul class="checklist" id="docs"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band green" id="diaspora">
+  <div class="wrap dias">
+    <div class="rv">
+      <h2>Vous vivez à l'étranger ?</h2>
+      <p class="lead">Offrez la Omra à vos parents depuis Paris, Abidjan ou Libreville : vous réglez à distance, ils sont accompagnés depuis Bamako. Vous pouvez aussi partir de votre ville et rejoindre le groupe à Djeddah.</p>
+      <div class="cities" id="cities"></div>
+      <p style="margin-top:20px;color:#d9d2bf">Pendant le voyage, la famille reçoit chaque jour une photo et des nouvelles du groupe sur un groupe WhatsApp dédié.</p>
+      <div class="cta"><a class="btn gold" href="#contact">Demander un devis diaspora</a></div>
+    </div>
+    <div class="map rv"><svg id="map" viewBox="0 0 640 400" role="img" aria-label="Trajets des villes de la diaspora vers Djeddah"></svg></div>
+  </div>
+</section>
+
+<section class="band light" id="faq">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Vos questions</h2>
+      <p class="lead">Les réponses aux questions que l'on nous pose le plus souvent. Pour le reste, nos conseillers vous répondent en agence ou sur WhatsApp.</p>
+    </div>
+    <div id="faqList" class="rv"></div>
+  </div>
+</section>
+
+<section class="inter" id="nuit">
+  <div class="inter-copy rv">
+    <h2>La Mecque veille, nous aussi</h2>
+    <p>Pendant tout votre séjour, un chef de groupe répond jour et nuit, et votre famille reçoit chaque jour des nouvelles du groupe.</p>
+  </div>
+</section>
+
+<section class="band green" id="contact">
+  <div class="wrap two">
+    <div class="contact rv">
+      <h2>Recevez votre devis gratuit</h2>
+      <p class="lead">Laissez votre numéro : un conseiller vous rappelle dans la journée, écoute votre situation et vous envoie un devis daté, valable 7 jours. En bambara, en songhaï ou en français.</p>
+      <p>Agence TONDO LINJO, Bamako</p>
+      <p>WhatsApp et téléphone : <b>+223 70 00 00 00</b></p>
+      <p>Du lundi au samedi, 8 h 30 à 18 h</p>
+      <p class="note" style="color:#c3cbbf">Adresse et numéro d'exemple, à remplacer par les coordonnées réelles de l'agence.</p>
+    </div>
+    <form id="form" novalidate class="rv">
+      <div class="row">
+        <label class="fl" id="lNom"><input id="f-nom" name="nom" autocomplete="name" placeholder=" " required><span>Nom complet</span></label>
+        <label class="fl" id="lTel"><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder=" " required><span>Téléphone ou WhatsApp</span></label>
+      </div>
+      <div class="row">
+        <label class="fl"><select id="f-gamme" name="gamme"><option>Groupe Essentielle</option><option>Groupe Confort</option><option>Groupe Premium</option><option>Individuel sur mesure</option><option>Services à la carte</option><option selected>Je ne sais pas encore, conseillez-moi</option></select><span>Formule souhaitée</span></label>
+        <label class="fl"><input id="f-nb" name="nb" type="number" min="1" max="60" value="2" placeholder=" "><span>Nombre de pèlerins</span></label>
+      </div>
+      <label class="fl"><textarea id="f-msg" name="msg" placeholder=" "></textarea><span>Message (période, santé, départ de l'étranger…)</span></label>
+      <button class="btn gold" type="submit">Demander mon devis gratuit</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:36px">
+  <div class="wrap foot">
+    <span class="brand" style="color:#efe8d6">TONDO LINJO</span>
+    <span>Agence de voyages Omra · Bamako, Mali</span>
+    <span>© 2026 TONDO LINJO</span>
+  </div>
+</footer>
+<a id="waf" href="https://wa.me/22370000000?text=Salam%2C%20je%20souhaite%20recevoir%20un%20devis%20pour%20une%20Omra." target="_blank" rel="noopener" aria-label="Demander un devis sur WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Devis sur WhatsApp</span></a>
+<button id="top" type="button" aria-label="Revenir en haut">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ');
+const check='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="#C9A24A" stroke-width="2"/></svg>';
+const tween=(el,to,ms=700)=>{const from=Number(el.dataset.v||0);el.dataset.v=to;if(reduce){el.textContent=fmt(to);return;}const t0=performance.now();const step=t=>{const k=Math.min((t-t0)/ms,1),e=1-(1-k)**3;el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+
+/* Offres : deux modes, aucun prix */
+const WA='22370000000';
+const offers={
+ groupe:[
+  {id:'g-ess',name:'Groupe Essentielle',for:'Première Omra, budget maîtrisé',items:['Hôtels 3★, distance annoncée en minutes à pied','Chambre de 4, petit-déjeuner','Bus climatisé Médine – La Mecque','Visites de Médine (Quba, Uhud)','1 encadrant pour 15 pèlerins'],mode:'groupe',niv:'essentielle'},
+  {id:'g-conf',name:'Groupe Confort',for:'Le meilleur équilibre',star:true,items:['Hôtels 4★ proches du Haram','Chambre de 3 ou 4, demi-pension','Train Haramain Médine – La Mecque','Visites à Médine et à La Mecque','1 encadrant pour 12 pèlerins'],mode:'groupe',niv:'confort'},
+  {id:'g-prem',name:'Groupe Premium',for:'Face au Haram',items:['Hôtels 5★ face au Haram','Chambre double, pension complète','Train Haramain en classe affaires','Visites à Médine, La Mecque et Taïf','1 encadrant pour 8, imam dédié'],mode:'groupe',niv:'premium'}],
+ individuel:[
+  {id:'i-ess',name:'Individuel Essentiel',for:'Seul ou en couple, à vos dates',items:['Hôtels 3★, chambre seule ou partagée entre femmes ou entre hommes','Transferts privés et train Haramain','Guide local agréé pour votre Omra','Assistance TONDO 24 h/24 sur WhatsApp','Séance de préparation individuelle'],mode:'individuel',niv:'essentielle'},
+  {id:'i-conf',name:'Individuel Confort',for:'Votre voyage, tout organisé',star:true,items:['Hôtels 4★, chambre seule, demi-pension','Voiture privée à chaque trajet','Guide local 2 jours : Omra et visites','Appel matin et soir par votre conseiller','Plan de secours remis par écrit'],mode:'individuel',niv:'confort'},
+  {id:'i-carte',name:'Omra simple ou à la carte',for:'Pour les pèlerins expérimentés',items:['Omra à La Mecque seulement, en quelques jours','Ou un service seul : visa, hôtel ou transfert','Idéal pour la diaspora avec visa électronique','Sans accompagnement imposé','Devis rapide, service par service'],mode:'carte',niv:'conseil'}]
+};
+let mode='groupe';
+const card=(o,i)=>`<article class="offer rv in${o.star?' star':''}" style="transition-delay:${i*.08}s">${o.star?'<span class="tag">Le plus demandé</span>':''}<h3>${o.name}</h3><p class="muted">${o.for}</p><div class="ask">Sur devis<small>Prix selon la période · réponse sous 24 h</small></div><ul>${o.items.map(t=>`<li>${check}<span>${t}</span></li>`).join('')}</ul><a class="btn${o.star?' gold':''}" href="#devis" data-pick="${o.id}">Demander ce devis</a></article>`;
+const tilt=()=>{if(!reduce&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.offer').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*8)+'deg');c.style.setProperty('--rx',((.5-y)*8)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});}};
+const renderOffers=()=>{document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('offerList').innerHTML=offers[mode].map(card).join('');tilt();
+ $('offerList').querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const o=[...offers.groupe,...offers.individuel].find(x=>x.id===a.dataset.pick);q.mode=o.mode;q.niv=o.niv;renderQuiz();}));};
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;renderOffers();}));
+renderOffers();
+
+/* Devis en 4 questions */
+const q={qui:null,mode:null,quand:null,niv:null,nb:1};
+const opts={
+ qui:[['moi','Pour moi'],['parent','Pour un parent'],['famille','Ma famille'],['groupe','Un groupe (mosquée, association)']],
+ mode:[['groupe','Avec un groupe'],['individuel','Seul, à mes dates'],['carte','Un service seul'],['conseil','Conseillez-moi']],
+ quand:[['tot','Dès que possible'],['vacances','Vacances d’été'],['rajab','Rajab, Chaabane'],['ramadan','Ramadan'],['dates','J’ai des dates précises']],
+ niv:[['essentielle','Essentiel'],['confort','Confort'],['premium','Premium'],['conseil','Je ne sais pas']]};
+const ids={qui:'qQui',mode:'qMode',quand:'qQuand',niv:'qNiv'};
+Object.keys(ids).forEach(k=>{$(ids[k]).innerHTML=opts[k].map(o=>`<button type="button" class="chip" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('');$(ids[k]).querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{q[k]=b.dataset.v;renderQuiz();}));});
+document.querySelectorAll('.step-in button').forEach(b=>b.addEventListener('click',()=>{q.nb=Math.max(1,Math.min(60,q.nb+(+b.dataset.d)));renderQuiz();}));
+$('qAbroad').addEventListener('change',()=>renderQuiz());
+const lab=(k,v)=>(opts[k].find(o=>o[0]===v)||[,''])[1];
+const NIV={essentielle:'Essentielle',confort:'Confort',premium:'Premium'};
+function advise(){
+ const n=q.nb, niv=q.niv&&q.niv!=='conseil'?q.niv:'confort', N=NIV[niv];
+ if(q.mode==='carte')return{r:'Services à la carte',w:'Vous connaissez déjà les lieux : nous vous proposons seulement ce dont vous avez besoin, service par service.',l:['Visa, hôtel ou transfert, au choix','Réponse rapide, prix détaillé']};
+ if(q.qui==='groupe'||n>=15)return{r:'Départ privé pour votre groupe',w:'Votre groupe part ensemble, avec un coordinateur unique et un programme adapté.',l:['Une place offerte pour 15 places payées','Chambres familiales et encadrant dédié']};
+ if(q.qui==='parent'&&q.mode!=='groupe'&&n<=2)return{r:`Groupe ${N}`,w:'Pour un parent qui voyage sans proche, la présence d’un encadrant du départ au retour le protège mieux qu’un voyage seul.',l:['Hôtel tout proche et fauteuil roulant si besoin','Nouvelles quotidiennes à la famille sur WhatsApp']};
+ const indiv=q.mode==='individuel'||(q.mode==='conseil'&&q.quand==='dates');
+ if(indiv)return{r:`Individuel ${niv==='essentielle'?'Essentiel':'Confort'}`,w:'Vous partez à vos dates, sans attendre un groupe, avec un guide local pour votre Omra et une assistance TONDO jour et nuit.',l:['Visa obtenu par notre partenaire saoudien agréé','Chambre seule ou partagée pour réduire le prix']};
+ return{r:`Groupe ${N}`,w:'Vous partez accompagné, avec des pèlerins qui vivent la même étape que vous, et un encadrant du départ au retour.',l:['Trois séances de préparation avant le départ','Paiement en trois fois, reçu à chaque versement']};
+}
+function renderQuiz(){
+ Object.keys(ids).forEach(k=>$(ids[k]).querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===q[k])));
+ $('oNb').textContent=q.nb;
+ const done=['qui','mode','quand','niv'].filter(k=>q[k]).length, pct=Math.round(done/4*100);
+ $('pFill').style.width=pct+'%';$('pTxt').textContent=pct===100?'Demande complète : votre devis est prêt à être demandé':`Demande complète à ${pct} %`;
+ if(!done){$('rReco').textContent='Répondez aux questions';$('rList').innerHTML='';}
+ else{const a=advise();$('rReco').textContent=a.r;$('rWhy').textContent=a.w;
+  const extra=[];if(q.quand==='ramadan')extra.push('Ramadan : les places partent vite, demandez votre devis au moins 3 mois avant');else if(q.quand==='rajab')extra.push('Haute saison : réservez tôt pour garder le meilleur hôtel');if($('qAbroad').checked)extra.push('Contrat et paiement à distance, appels vidéo de suivi');
+  $('rList').innerHTML=[...a.l,...extra].map(t=>`<li>${check}<span>${t}</span></li>`).join('');
+  $('f-gamme').value=[...$('f-gamme').options].some(o=>o.value===a.r)?a.r:(a.r.startsWith('Individuel')?'Individuel sur mesure':a.r==='Services à la carte'?'Services à la carte':'Je ne sais pas encore, conseillez-moi');}
+ const parts=[q.qui&&lab('qui',q.qui).toLowerCase(),q.mode&&lab('mode',q.mode).toLowerCase(),q.quand&&('départ : '+lab('quand',q.quand).toLowerCase()),q.niv&&('niveau : '+lab('niv',q.niv).toLowerCase())].filter(Boolean);
+ const msg=`Salam TONDO LINJO, je souhaite recevoir un devis pour une Omra. ${parts.length?parts.join(', ')+'. ':''}Nombre de pèlerins : ${q.nb}.${$('qAbroad').checked?' Je vis à l’étranger.':''}${done?' Formule conseillée par le site : '+advise().r+'.':''}`;
+ $('rWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ $('f-nb').value=q.nb;$('f-msg').value=parts.length?('Ma demande : '+parts.join(', ')+'.'):'';$('f-msg').dispatchEvent(new Event('input'));
+}
+renderQuiz();
+
+/* Parcours */
+const steps=[
+ {t:'Inscription',w:"Jusqu'à 60 jours avant",big:'Un contrat clair',l:['Contrat écrit avec le nom et la distance de l’hôtel','Acompte de 30 %, reçu à chaque paiement','Fiche santé et contact d’urgence de la famille']},
+ {t:'Préparation',w:'De 60 à 2 jours avant',big:'Trois formations',l:['Vaccin contre la méningite et carnet de fièvre jaune','Formation aux rites, à la vie sur place et à Nusuk','Remise du kit, des billets, du badge et du bracelet']},
+ {t:'Voyage',w:'Jour du départ',big:'Jamais seul à l’aéroport',l:['Encadrant présent 4 heures avant le vol','Transferts inclus à l’arrivée','Groupe WhatsApp du voyage et groupe des familles']},
+ {t:'Sur place',w:'9 nuits',big:'Médine, puis La Mecque',l:['Omra en groupe, encadrants en tête et en fin de groupe','Binômes et points de rendez-vous fixes','Permanence 24 h sur 24, nouvelles quotidiennes aux familles']},
+ {t:'Retour',w:'Jusqu’à 7 jours après',big:'Le suivi continue',l:['Accueil à l’aéroport de Bamako','Appel de suivi 7 jours après le retour','Questionnaire de satisfaction et bilan d’équipe']}
+];
+let cur=0,auto=null;
+$('track').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<button class="sbtn" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i===0}"><span class="dot">${i+1}</span><h3>${s.t}</h3><span class="when">${s.w}</span></button>`).join(''));
+const showStep=i=>{cur=i;document.querySelectorAll('.sbtn').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('fill').style.transform=`scaleX(${i/(steps.length-1)})`;const s=steps[i];$('panel').innerHTML=`<div><div class="when" style="color:var(--gold2);font-weight:600">Étape ${i+1} · ${s.w}</div><div class="big">${s.big}</div></div><ul>${s.l.map((t,k)=>`<li style="animation-delay:${k*.08}s">${check}<span>${t}</span></li>`).join('')}</ul>`;};
+document.querySelectorAll('.sbtn').forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(auto);auto=null;showStep(i);}));
+showStep(0);
+if(!reduce){const trackIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&cur===0){auto=setInterval(()=>showStep((cur+1)%steps.length),4200);trackIO.disconnect();}},{threshold:.5});trackIO.observe($('track'));}
+
+/* Départs */
+const ALL=['Essentielle','Confort','Premium'];
+const dates=[
+ {d:'Fin juillet 2027',s:'Premier départ',g:['Essentielle','Confort'],st:'Pré-inscription ouverte',q:'tot'},
+ {d:'Août 2027',s:'Vacances d’été',g:['Essentielle','Confort'],st:'Pré-inscription ouverte',q:'vacances'},
+ {d:'Septembre 2027',s:'Rabi al-Awwal',g:ALL,st:'Bientôt',q:'vacances'},
+ {d:'Octobre 2027',s:'Automne',g:ALL,st:'Bientôt',q:'tot'},
+ {d:'Déc. 2027 – févr. 2028',s:'Rajab à Ramadan',g:ALL,st:'Bientôt',q:'rajab'}
+];
+let filt='Tous';
+$('dF').innerHTML=['Tous',...ALL].map(f=>`<button type="button" class="chip" data-f="${f}">${f}</button>`).join('');
+const renderDates=()=>{$('dF').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));const rows=dates.filter(x=>filt==='Tous'||x.g.includes(filt));$('dates').innerHTML=rows.map((x,i)=>`<tr class="fade" style="animation-delay:${i*.06}s"><td class="d">${x.d}</td><td>${x.s}</td><td>${x.g.join(', ')}</td><td><a class="pill${x.st.startsWith('Pré')?' open':''}" href="#devis" data-q="${x.q}">${x.st.startsWith('Pré')?'Me pré-inscrire':'Être prévenu'}</a></td></tr>`).join('');
+ $('dates').querySelectorAll('[data-q]').forEach(a=>a.addEventListener('click',()=>{q.quand=a.dataset.q;if(!q.mode)q.mode='groupe';renderQuiz();}));};
+$('dF').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;renderDates();}));renderDates();
+
+/* Dossier */
+const docs=['Passeport valable 6 mois après le retour','2 photos d’identité sur fond blanc','Vaccin contre la méningite ACYW, au moins 10 jours avant l’arrivée','Carnet de fièvre jaune','Certificat médical après 65 ans ou en cas de maladie chronique','Acompte de 30 % à l’inscription'];
+$('docs').innerHTML=docs.map((d,i)=>`<li><label for="doc${i}"><input type="checkbox" id="doc${i}"><span>${d}</span></label></li>`).join('');
+let saved=[];try{saved=JSON.parse(localStorage.getItem('tl-docs')||'[]');}catch(e){}
+docs.forEach((_,i)=>{$('doc'+i).checked=saved.includes(i);});
+const meter=()=>{const on=docs.map((_,i)=>$('doc'+i).checked);const n=on.filter(Boolean).length;$('mFill').style.width=(n/docs.length*100)+'%';$('mTxt').textContent=n===docs.length?'Dossier complet':`${n} sur ${docs.length} prêts`;try{localStorage.setItem('tl-docs',JSON.stringify(on.map((v,i)=>v?i:-1).filter(i=>i>=0)));}catch(e){}};
+docs.forEach((_,i)=>$('doc'+i).addEventListener('change',meter));meter();
+
+/* Carte diaspora */
+const pts={Paris:[150,70],Madrid:[95,130],Bamako:[110,265],Abidjan:[150,330],Libreville:[270,355],Djeddah:[520,190]};
+const cities=['Paris','Madrid','Abidjan','Libreville','Bamako'];
+const J=pts.Djeddah;
+const curve=c=>{const p=pts[c],mx=(p[0]+J[0])/2,my=Math.min(p[1],J[1])-70;return `M${p[0]} ${p[1]}Q${mx} ${my} ${J[0]} ${J[1]}`;};
+$('map').innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#C9A24A" stop-opacity=".5"/><stop offset="1" stop-color="#C9A24A" stop-opacity="0"/></radialGradient></defs><circle cx="${J[0]}" cy="${J[1]}" r="70" fill="url(#gl)"/>`+cities.map(c=>`<path class="route" id="rt-${c}" d="${curve(c)}"/>`).join('')+cities.map(c=>`<g class="city" id="ct-${c}"><circle cx="${pts[c][0]}" cy="${pts[c][1]}" r="6"/><text x="${pts[c][0]+12}" y="${pts[c][1]+5}">${c}</text></g>`).join('')+`<g class="city hot"><circle class="ping" cx="${J[0]}" cy="${J[1]}" r="10"/><circle cx="${J[0]}" cy="${J[1]}" r="8"/><text x="${J[0]+14}" y="${J[1]+5}">Djeddah</text></g><circle id="plane" r="5" fill="#fff"><animateMotion id="am" dur="3s" repeatCount="indefinite" path="${curve('Bamako')}"/></circle>`;
+$('cities').innerHTML=cities.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+const pick=c=>{$('cities').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));cities.forEach(x=>{$('rt-'+x).classList.toggle('hot',x===c);$('ct-'+x).classList.toggle('hot',x===c);});$('am').setAttribute('path',curve(c));};
+$('cities').querySelectorAll('button').forEach(b=>{b.addEventListener('click',()=>pick(b.dataset.c));b.addEventListener('pointerenter',()=>pick(b.dataset.c));});
+pick('Bamako');if(reduce)$('plane').remove();
+
+/* FAQ */
+const faq=[
+ ['Pourquoi vos prix ne sont-ils pas affichés ?','Parce que le prix d’une Omra change avec la période : au Ramadan, billets et hôtels coûtent beaucoup plus cher qu’en basse saison. Plutôt qu’un prix d’appel qui ne tient pas, nous vous envoyons gratuitement, sous 24 h, un devis daté et détaillé poste par poste, valable 7 jours.'],
+ ['Puis-je partir seul, à mes dates ?','Oui, avec la formule individuelle : nous organisons votre vol, votre hôtel, vos transferts et un guide local pour votre Omra, avec une assistance TONDO jour et nuit. Pour un Malien, le visa passe obligatoirement par une agence et son partenaire saoudien agréé : nous nous en chargeons.'],
+ ['Combien de temps faut-il pour obtenir le visa ?','Nous lançons la demande environ 35 jours avant le départ, une fois le solde payé, car le visa doit être utilisé dans les 30 jours. Les hôtels et le transport doivent être réservés et enregistrés sur Nusuk avant toute demande.'],
+ ['Une femme peut-elle partir sans mahram ?','La réglementation saoudienne permet aux femmes de plus de 18 ans de voyager en groupe organisé. La question religieuse dépend de l’école suivie : nous vous conseillons d’en parler avec votre imam, et notre guide religieux est disponible pour en discuter.'],
+ ['Peut-on payer en plusieurs fois ?','Oui : 30 % à l’inscription, 40 % 60 jours avant le départ, et le solde 35 jours avant. Paiement par Orange Money, Moov Money, virement ou espèces contre reçu. L’épargne « Tontine Omra » permet aussi de cotiser chaque mois.'],
+ ['Que se passe-t-il si le vol est annulé ?','Nous vous prévenons sous 2 heures et proposons une nouvelle date ou une autre compagnie. Si le retard dépasse 12 heures, l’hôtel est à notre charge.'],
+ ['Peut-on prier dans la Rawdah à Médine ?','Oui, avec un permis Nusuk, que nous vous aidons à réserver. Les créneaux dépendent des autorités saoudiennes et ne peuvent être garantis par aucune agence. Un créneau ne peut être réservé qu’une fois par an.'],
+ ['Mes parents sont âgés, comment sont-ils accompagnés ?','Certificat médical avant le départ, chambre près des ascenseurs, fauteuil roulant réservé pour le tawaf et le sa’y si besoin, et un encadrant qui les suit personnellement.']
+];
+$('faqList').innerHTML=faq.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><div class="ans"><p>${f[1]}</p></div></details>`).join('');
+if(!reduce)document.querySelectorAll('#faqList details').forEach(d=>{const s=d.querySelector('summary'),a=d.querySelector('.ans');s.addEventListener('click',e=>{e.preventDefault();if(d.open){a.style.height=a.scrollHeight+'px';requestAnimationFrame(()=>{a.style.height='0px';});setTimeout(()=>{d.open=false;a.style.height='';},350);}else{document.querySelectorAll('#faqList details[open]').forEach(o=>{if(o!==d)o.querySelector('summary').click();});d.open=true;a.style.height='0px';requestAnimationFrame(()=>{a.style.height=a.scrollHeight+'px';});setTimeout(()=>{a.style.height='';},360);}});});
+
+/* Formulaire */
+const form=$('form'),ok=$('ok');
+form.addEventListener('submit',e=>{e.preventDefault();const nom=$('f-nom'),tel=$('f-tel');$('lNom').classList.toggle('bad',!nom.value.trim());$('lTel').classList.toggle('bad',!tel.value.trim());
+ if(!nom.value.trim()||!tel.value.trim()){ok.textContent='Merci d’indiquer votre nom et votre numéro de téléphone.';ok.classList.remove('show');void ok.offsetWidth;ok.classList.add('show');(nom.value.trim()?tel:nom).focus();return;}
+ const msg=`Salam, je suis ${nom.value.trim()}. Je souhaite un devis pour la formule « ${$('f-gamme').value} » pour ${$('f-nb').value} pèlerin(s). Tél : ${tel.value.trim()}. ${$('f-msg').value.trim()}`;
+ ok.textContent='';const t=document.createElement('p');t.textContent='Merci, votre demande de devis est prête. Envoyez-la sur WhatsApp : un conseiller vous répond sous 24 h.';const a=document.createElement('a');a.className='btn gold';a.style.marginTop='12px';a.href='https://wa.me/22370000000?text='+encodeURIComponent(msg);a.textContent='Ouvrir WhatsApp';ok.append(t,a);ok.classList.remove('show');void ok.offsetWidth;ok.classList.add('show');});
+
+/* Défilement : barre, nav, révélations, compteurs */
+const nav=$('nav'),bar=$('bar'),topBtn=$('top');
+const links=[...document.querySelectorAll('.links a')];
+let actLink=null,lastY=0,menuOpen=false;const ind=$('ind');
+const moveInd=a=>{links.forEach(x=>x.classList.toggle('at',x===a));if(!a){ind.style.opacity=0;return;}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`;};
+links.forEach(a=>{a.addEventListener('pointerenter',()=>moveInd(a));});
+$('links').addEventListener('pointerleave',()=>moveInd(actLink));
+const indRO=new ResizeObserver(()=>moveInd(actLink));indRO.observe($('links'));
+const menu=$('menu'),burger=$('burger');
+const setMenu=open=>{menuOpen=open;menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',!open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');document.body.classList.toggle('lock',open);nav.classList.remove('hide');if(open)setTimeout(()=>menu.querySelector('a').focus(),300);};
+burger.addEventListener('click',()=>setMenu(!menuOpen));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){setMenu(false);burger.focus();}});
+window.addEventListener('resize',()=>{if(innerWidth>960&&menuOpen)setMenu(false);});
+const onScroll=()=>{const y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>40);bar.style.transform=`scaleX(${h>0?y/h:0})`;topBtn.classList.toggle('show',y>innerHeight);let act=null;links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)act=a;});links.forEach(a=>a.classList.toggle('on',a===act));if(act!==actLink){actLink=act;moveInd(act);const L=$('links');if(act&&L.scrollWidth>L.clientWidth)L.scrollTo({left:act.offsetLeft-L.clientWidth/2+act.offsetWidth/2,behavior:reduce?'auto':'smooth'});}if(!menuOpen){if(y>lastY+6&&y>320)nav.classList.add('hide');else if(y<lastY-6||y<320)nav.classList.remove('hide');}lastY=y;};
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>revIO.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{el.dataset.v=0;el.textContent='0';setTimeout(()=>tween(el,+el.dataset.count,1600),600);});
+
+/* lumière qui suit le curseur */
+if(matchMedia('(hover:hover)').matches&&!reduce){let pend=null;const lightIt=e=>{pend=e;};document.querySelectorAll('.light,.pc').forEach(el=>el.addEventListener('pointermove',lightIt,{passive:true}));
+ const lightLoop=()=>{if(pend){const el=pend.currentTarget||pend.target.closest('.light,.pc');const tgt=pend.target.closest('.pc')||pend.target.closest('.light');if(tgt){const r=tgt.getBoundingClientRect();tgt.style.setProperty('--px',(pend.clientX-r.left)+'px');tgt.style.setProperty('--py',(pend.clientY-r.top)+'px');}pend=null;}requestAnimationFrame(lightLoop);};lightLoop();}
+
+/* Scène 3D : décor fixe de tout le site */
+const canvas=$('scene');
+const poseAt={};
+if(window.THREE){try{
+ const T=window.THREE;
+ const wide=()=>innerWidth>=700;
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+ 
+ const scene=new T.Scene();scene.fog=new T.FogExp2(0x123f32,0.012);
+ const camera=new T.PerspectiveCamera(42,1,0.1,400);
+ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const cv=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;return t;};
+ /* ciel */
+ const sky=new T.Mesh(new T.SphereGeometry(200,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=max(v.y,0.);vec3 top=vec3(.03,.11,.082);vec3 hor=vec3(.07,.27,.21);vec3 c=mix(hor,top,pow(h,.45));float g=pow(max(dot(normalize(vec3(.15,.02,-1.)),v),0.),18.);c+=vec3(.55,.38,.14)*g*.35;gl_FragColor=vec4(c,1.);}'}));
+ scene.add(sky);
+ /* étoiles */
+ const S=1800,sp=new Float32Array(S*3);for(let i=0;i<S;i++){const th=rnd()*Math.PI*2,ph=rnd()*Math.PI*0.42,R=150;sp[i*3]=R*Math.sin(ph)*Math.cos(th);sp[i*3+1]=R*Math.cos(ph);sp[i*3+2]=R*Math.sin(ph)*Math.sin(th);}
+ const dot=cv(64,64,(g,w)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,245,220,.8)');r.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=r;g.fillRect(0,0,64,64);});
+ const sgeo=new T.BufferGeometry();sgeo.setAttribute('position',new T.BufferAttribute(sp,3));
+ const stars=new T.Points(sgeo,new T.PointsMaterial({map:dot,color:0xfff3d6,size:0.9,transparent:true,depthWrite:false,fog:false,blending:T.AdditiveBlending}));scene.add(stars);
+ const moon=new T.Sprite(new T.SpriteMaterial({map:cv(256,256,(g)=>{g.fillStyle='#f1d58e';g.beginPath();g.arc(128,128,90,0,Math.PI*2);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(166,104,82,0,Math.PI*2);g.fill();}),transparent:true,fog:false,depthWrite:false}));moon.scale.set(9,9,1);moon.position.set(-40,48,-110);scene.add(moon);
+ /* lumières */
+ scene.add(new T.HemisphereLight(0x5f8f7a,0x0E3B2E,0.5));
+ const moonL=new T.DirectionalLight(0xffe8c4,0.2);moonL.position.set(-20,30,10);scene.add(moonL);
+ const warm=new T.PointLight(0xffcf8a,2.2,34,1.6);warm.position.set(0,7,0);scene.add(warm);
+ const goldL=new T.PointLight(0xc9a24a,1.4,12,2);goldL.position.set(2.5,2.4,3);scene.add(goldL);
+ const world=new T.Group();scene.add(world);
+ /* sol : esplanade de marbre puis désert */
+ const floorTex=cv(512,512,(g,w,h)=>{const r=g.createRadialGradient(256,256,0,256,256,256);r.addColorStop(0,'#c9c4b6');r.addColorStop(.75,'#9c988c');r.addColorStop(1,'#0E3B2E');g.fillStyle=r;g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.08)';for(let k=20;k<256;k+=18){g.beginPath();g.arc(256,256,k,0,Math.PI*2);g.stroke();}});
+ const mataf=new T.Mesh(new T.CircleGeometry(11,96),new T.MeshStandardMaterial({map:floorTex,roughness:0.35,metalness:0.05}));mataf.rotation.x=-Math.PI/2;mataf.position.y=0.005;world.add(mataf);
+ const ground=new T.Mesh(new T.CircleGeometry(160,64),new T.MeshStandardMaterial({color:0x0E3B2E,roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+ /* Kaaba */
+ const kis=cv(512,512,(g,w,h)=>{g.fillStyle='#0a0a0a';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=2;for(let x=-h;x<w;x+=22){g.beginPath();g.moveTo(x,h);g.lineTo(x+h,0);g.stroke();g.beginPath();g.moveTo(x,0);g.lineTo(x+h,h);g.stroke();}const y0=110,bh=46;const gr=g.createLinearGradient(0,y0,0,y0+bh);gr.addColorStop(0,'#8a6820');gr.addColorStop(.5,'#f0d488');gr.addColorStop(1,'#8a6820');g.fillStyle=gr;g.fillRect(0,y0,w,bh);g.fillStyle='#0a0a0a';for(let x=8;x<w;x+=32){g.save();g.translate(x+12,y0+bh/2);g.rotate(Math.PI/4);g.fillRect(-7,-7,14,14);g.restore();g.beginPath();g.arc(x+28,y0+bh/2,4,0,Math.PI*2);g.fill();}g.fillStyle=gr;for(let x=40;x<w;x+=110){g.fillRect(x,y0+bh+30,40,26);}});
+ const kmat=new T.MeshStandardMaterial({map:kis,roughness:0.6,metalness:0.15,emissive:0x2a1d06,emissiveMap:kis,emissiveIntensity:0.6});
+ const ktop=new T.MeshStandardMaterial({color:0x111111,roughness:0.7});
+ /* Kaaba aux proportions réelles (1 unité ≈ 5,7 m) : face nord-est = +z (porte), face nord-ouest = +x (Hijr Ismail), coin est = (-x,+z) (Pierre noire) */
+ const kaaba=new T.Group();
+ const KW=2.05,KD=1.74,KH=2.3;
+ const cube=new T.Mesh(new T.BoxGeometry(KW,KH,KD),[kmat,kmat,ktop,ktop,kmat,kmat]);cube.position.y=KH/2;kaaba.add(cube);
+ const goldM=new T.MeshStandardMaterial({color:0xd4ad55,metalness:0.9,roughness:0.25,emissive:0x5a400c,emissiveIntensity:0.8});
+ const sitara=cv(128,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#9a7526');gr.addColorStop(.5,'#f0d488');gr.addColorStop(1,'#9a7526');g.fillStyle='#0b0b0b';g.fillRect(0,0,w,h);g.fillStyle=gr;g.fillRect(6,6,w-12,h-12);g.fillStyle='#0b0b0b';g.fillRect(16,16,w-32,h-32);g.fillStyle=gr;for(let y=26;y<h-30;y+=26){g.fillRect(24,y,w-48,6);}g.fillRect(w/2-3,26,6,h-56);g.beginPath();g.arc(w/2,h*0.18,12,0,Math.PI*2);g.fill();});
+ const doorM=new T.MeshStandardMaterial({map:sitara,metalness:0.6,roughness:0.35,emissive:0x5a400c,emissiveMap:sitara,emissiveIntensity:0.9});
+ const DW=0.36,DH=0.56,DB=0.39,DX=-KW/2+0.52;
+ const door=new T.Mesh(new T.BoxGeometry(DW,DH,0.04),[goldM,goldM,goldM,goldM,doorM,goldM]);door.position.set(DX,DB+DH/2,KD/2+0.02);kaaba.add(door);
+ const sill=new T.Mesh(new T.BoxGeometry(DW+0.08,0.03,0.06),goldM);sill.position.set(DX,DB,KD/2+0.03);kaaba.add(sill);
+ const stone=new T.Group();
+ const frame=new T.Mesh(new T.TorusGeometry(0.075,0.022,10,24),new T.MeshStandardMaterial({color:0xd9d9d9,metalness:1,roughness:0.25}));frame.scale.set(1,1.25,1);stone.add(frame);
+ const bStone=new T.Mesh(new T.SphereGeometry(0.06,12,12),new T.MeshStandardMaterial({color:0x1a1210,roughness:0.5}));bStone.scale.set(1,1.2,0.5);stone.add(bStone);
+ stone.position.set(-KW/2-0.015,0.26,KD/2-0.015);stone.rotation.y=-Math.PI/4;kaaba.add(stone);
+ const hijrM=new T.MeshStandardMaterial({color:0xe8e2d2,roughness:0.4,side:T.DoubleSide});
+ const hijr=new T.Mesh(new T.CylinderGeometry(1,1,0.23,48,1,true,0.18,Math.PI-0.36),hijrM);hijr.scale.set(1.48,1,0.98);hijr.position.set(KW/2,0.115,0);kaaba.add(hijr);
+ const cap=new T.Mesh(new T.TorusGeometry(1,0.025,6,48,Math.PI-0.36),hijrM);cap.rotation.set(Math.PI/2,0,-Math.PI/2+0.18);cap.scale.set(0.98,1.48,1);cap.position.set(KW/2,0.23,0);kaaba.add(cap);
+ const maqam=new T.Group();
+ const mBase=new T.Mesh(new T.CylinderGeometry(0.17,0.19,0.06,16),new T.MeshStandardMaterial({color:0xe8e2d2,roughness:0.4}));mBase.position.y=0.03;maqam.add(mBase);
+ const mCage=new T.Mesh(new T.CylinderGeometry(0.13,0.13,0.32,8,1,true),new T.MeshStandardMaterial({color:0xd4ad55,metalness:0.9,roughness:0.3,wireframe:true}));mCage.position.y=0.22;maqam.add(mCage);
+ const mDome=new T.Mesh(new T.SphereGeometry(0.13,16,8,0,Math.PI*2,0,Math.PI/2),goldM);mDome.position.y=0.38;maqam.add(mDome);
+ maqam.position.set(DX+0.1,0,KD/2+1.85);kaaba.add(maqam);
+ kaaba.rotation.y=-0.5;world.add(kaaba);
+ /* portiques sur deux étages */
+ const sand=new T.MeshStandardMaterial({color:0xcdbf9f,roughness:0.6});
+ const COLS=72,colGeo=new T.CylinderGeometry(0.11,0.13,1.5,8);
+ const cols=new T.InstancedMesh(colGeo,sand,COLS*2);const m4=new T.Matrix4();
+ for(let lv=0;lv<2;lv++)for(let i=0;i<COLS;i++){const a=i/COLS*Math.PI*2;m4.makeTranslation(Math.cos(a)*11.6,0.75+lv*1.75,Math.sin(a)*11.6);cols.setMatrixAt(lv*COLS+i,m4);}
+ world.add(cols);
+ for(let lv=0;lv<2;lv++){const slab=new T.Mesh(new T.CylinderGeometry(12.6,12.6,0.25,96,1,true),sand);slab.position.y=1.62+lv*1.75;slab.material.side=T.DoubleSide;world.add(slab);const ring=new T.Mesh(new T.RingGeometry(11.4,12.6,96),sand);ring.rotation.x=-Math.PI/2;ring.position.y=1.75+lv*1.75;world.add(ring);}
+ const lampPos=new Float32Array(COLS*2*3);for(let lv=0;lv<2;lv++)for(let i=0;i<COLS;i++){const a=(i+.5)/COLS*Math.PI*2,k=(lv*COLS+i)*3;lampPos[k]=Math.cos(a)*11.5;lampPos[k+1]=1.35+lv*1.75;lampPos[k+2]=Math.sin(a)*11.5;}
+ const lgeo=new T.BufferGeometry();lgeo.setAttribute('position',new T.BufferAttribute(lampPos,3));
+ world.add(new T.Points(lgeo,new T.PointsMaterial({map:dot,color:0xffcf7a,size:0.55,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));
+ /* minarets */
+ const white=new T.MeshStandardMaterial({color:0xe9e3d3,roughness:0.5});
+ const tipM=new T.MeshBasicMaterial({color:0xffd88f});
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2+0.2,r=14.5+(i%2)*1.5,h=9+(i%3)*1.2;const m=new T.Group();
+  const shaft=new T.Mesh(new T.CylinderGeometry(0.22,0.32,h,10),white);shaft.position.y=h/2;m.add(shaft);
+  for(let b=1;b<=2;b++){const bal=new T.Mesh(new T.CylinderGeometry(0.42,0.42,0.14,12),white);bal.position.y=h*(0.45+b*0.2);m.add(bal);}
+  const cap=new T.Mesh(new T.ConeGeometry(0.26,1.1,10),goldM);cap.position.y=h+0.55;m.add(cap);
+  const tip=new T.Mesh(new T.SphereGeometry(0.1,8,8),tipM);tip.position.y=h+1.2;m.add(tip);
+  m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);world.add(m);}
+ /* tour de l'horloge */
+ const winTex=cv(128,512,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);for(let y=6;y<h;y+=12)for(let x=6;x<w;x+=12){if(rnd()<0.55){g.fillStyle='#ffd08a';g.globalAlpha=0.25+rnd()*0.5;g.fillRect(x,y,5,6);}}g.globalAlpha=1;});
+ const towerM=new T.MeshStandardMaterial({color:0x2a2f2b,roughness:0.8,emissive:0xffffff,emissiveMap:winTex,emissiveIntensity:0.9});
+ const tower=new T.Group();
+ const base=new T.Mesh(new T.BoxGeometry(14,9,9),towerM);base.position.y=4.5;tower.add(base);
+ const mid=new T.Mesh(new T.BoxGeometry(5,26,5),towerM);mid.position.y=21;tower.add(mid);
+ const head=new T.Mesh(new T.BoxGeometry(6,6,6),new T.MeshStandardMaterial({color:0x3b3a30,roughness:0.6}));head.position.y=37;tower.add(head);
+ const face=cv(256,256,(g)=>{g.fillStyle='#fff1d2';g.beginPath();g.arc(128,128,118,0,Math.PI*2);g.fill();g.strokeStyle='#c9a24a';g.lineWidth=14;g.stroke();g.strokeStyle='#123';g.lineWidth=8;g.beginPath();g.moveTo(128,128);g.lineTo(128,54);g.moveTo(128,128);g.lineTo(184,140);g.stroke();});
+ const faceM=new T.MeshBasicMaterial({map:face});
+ for(let k=0;k<4;k++){const f=new T.Mesh(new T.PlaneGeometry(5,5),faceM);const a=k*Math.PI/2;f.position.set(Math.sin(a)*3.02,37,Math.cos(a)*3.02);f.rotation.y=a;tower.add(f);}
+ const spire=new T.Mesh(new T.ConeGeometry(1.6,9,8),goldM);spire.position.y=44.5;tower.add(spire);
+ const beacon=new T.Mesh(new T.SphereGeometry(0.5,12,12),new T.MeshBasicMaterial({color:0xffd27a}));beacon.position.y=49.5;tower.add(beacon);
+ tower.position.set(12,0,-46);world.add(tower);
+ /* montagnes */
+ const rock=new T.MeshStandardMaterial({color:0x0b3026,roughness:1,flatShading:true});
+ for(let i=0;i<22;i++){const a=rnd()*Math.PI*2,r=60+rnd()*40,h=10+rnd()*18;const mt=new T.Mesh(new T.ConeGeometry(10+rnd()*14,h,5+Math.floor(rnd()*3)),rock);mt.position.set(Math.cos(a)*r,h/2-1,Math.sin(a)*r);mt.rotation.y=rnd()*3;scene.add(mt);}
+ /* pèlerins en tawaf */
+ const N=wide()?2600:1000;const pos=new Float32Array(N*3),col=new Float32Array(N*3),rad=new Float32Array(N),ang=new Float32Array(N),spd=new Float32Array(N);
+ for(let i=0;i<N;i++){rad[i]=2.75+Math.pow(rnd(),0.9)*7.7;ang[i]=rnd()*Math.PI*2;spd[i]=(0.14+rnd()*0.08)*(3.2/rad[i]);pos[i*3+1]=0.1+rnd()*0.1;const wv=0.8+rnd()*0.2;col[i*3]=wv;col[i*3+1]=wv*(0.86+rnd()*0.06);col[i*3+2]=wv*(0.66+rnd()*0.12);}
+ const pgeo=new T.BufferGeometry();pgeo.setAttribute('position',new T.BufferAttribute(pos,3));pgeo.setAttribute('color',new T.BufferAttribute(col,3));
+ const pmat=new T.PointsMaterial({map:dot,size:0.2,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+ world.add(new T.Points(pgeo,pmat));
+ const guide=new T.Sprite(new T.SpriteMaterial({map:dot,color:0xffc95c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));guide.scale.set(0.9,0.9,1);world.add(guide);let gAng=0;
+ /* lanternes qui montent */
+ const L=40,lp=new Float32Array(L*3),lv=new Float32Array(L);for(let i=0;i<L;i++){const a=rnd()*Math.PI*2,r=4+rnd()*20;lp[i*3]=Math.cos(a)*r;lp[i*3+1]=rnd()*16;lp[i*3+2]=Math.sin(a)*r;lv[i]=0.2+rnd()*0.4;}
+ const lanGeo=new T.BufferGeometry();lanGeo.setAttribute('position',new T.BufferAttribute(lp,3));
+ scene.add(new T.Points(lanGeo,new T.PointsMaterial({map:dot,color:0xffc46b,size:0.6,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));
+ /* effets de lumière */
+ const beamMat=(c,o)=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Color(c)},o:{value:o}},vertexShader:'varying vec2 u;varying vec3 n;varying vec3 vp;void main(){u=uv;n=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);vp=m.xyz;gl_Position=projectionMatrix*m;}',fragmentShader:'uniform vec3 c;uniform float o;varying vec2 u;varying vec3 n;varying vec3 vp;void main(){float f=pow(1.-u.y,1.6);float e=pow(abs(dot(n,normalize(-vp))),1.8);gl_FragColor=vec4(c,f*e*o);}'});
+ const beams=[];
+ const beam=(x,z,y0,h,r0,r1,c,o,tilt)=>{const g=new T.CylinderGeometry(r1,r0,h,24,1,true);g.translate(0,h/2,0);const m=new T.Mesh(g,beamMat(c,o));m.position.set(x,y0,z);m.rotation.z=tilt||0;m.userData.o=o;m.userData.ph=rnd()*6;world.add(m);beams.push(m);return m;};
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2+0.2,r=14.5+(i%2)*1.5,h=9+(i%3)*1.2;beam(Math.cos(a)*r,Math.sin(a)*r,h+1.2,30,0.1,1.8,0xffd08a,0.09,(rnd()-0.5)*0.15);}
+ const glowS=(c,s,o,x,y,z,par)=>{const sp=new T.Sprite(new T.SpriteMaterial({map:dot,color:c,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending,fog:false}));sp.scale.set(s,s,1);sp.position.set(x,y,z);(par||scene).add(sp);return sp;};
+ const dome=glowS(0xffc070,40,0.22,0,3,0,world);
+ const kGlow=glowS(0xffd08a,6,0.3,0,1.6,0,world);
+ const towerHalo=glowS(0xffd27a,8,0.5,12,49.5,-46,world);
+ glowS(0xf1d58e,36,0.18,-40,48,-111);
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2+0.2,r=14.5+(i%2)*1.5,h=9+(i%3)*1.2;glowS(0xffd88f,1.8,0.55,Math.cos(a)*r,h+1.2,Math.sin(a)*r,world);}
+ const D=wide()?200:80,dp=new Float32Array(D*3),dv=new Float32Array(D);for(let i=0;i<D;i++){dp[i*3]=(rnd()-0.5)*40;dp[i*3+1]=rnd()*14;dp[i*3+2]=(rnd()-0.5)*40;dv[i]=rnd()*6;}
+ const dGeo=new T.BufferGeometry();dGeo.setAttribute('position',new T.BufferAttribute(dp,3));
+ const dMat=new T.PointsMaterial({map:dot,color:0xffd98a,size:0.12,transparent:true,opacity:0.4,depthWrite:false,blending:T.AdditiveBlending});scene.add(new T.Points(dGeo,dMat));
+ /* rendu et lumière diffuse */
+ let composer=null,bloom=null;
+ const useBloom=()=>wide()&&T.EffectComposer&&T.UnrealBloomPass;
+ if(useBloom()){composer=new T.EffectComposer(renderer);composer.addPass(new T.RenderPass(scene,camera));bloom=new T.UnrealBloomPass(new T.Vector2(512,512),0.75,0.5,0.72);composer.addPass(bloom);}
+ const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(composer)composer.setSize(w,h);};
+ window.addEventListener('resize',size);size();
+ /* poses de caméra par section : position, cible */
+ const P=(x,y,z,tx,ty,tz)=>({p:new T.Vector3(x,y,z),t:new T.Vector3(tx,ty,tz)});
+ const poses={
+  accueil:()=>wide()?P(-1.2,3.4,9.2,-2.2,1.3,0):P(0,6,15,0,-1.5,0),
+  offres:()=>P(6,9,16,0,1,0),
+  engagements:()=>wide()?P(13,5,6,1,2,0):P(15,6,9,0,2,0),
+  tawaf:()=>wide()?P(0.01,23,4,0,0,0):P(0.01,30,4,0,0,0),
+  parcours:()=>P(-10,7,12,0,2,-10),
+  departs:()=>P(-6,4,14,4,6,-30),
+  diaspora:()=>wide()?P(-9,3,9,10,14,-46):P(-6,3,12,8,14,-46),
+  faq:()=>P(4,2.5,13,6,8,-40),
+  nuit:()=>wide()?P(-2,0.9,7,9,20,-46):P(0,0.9,9,9,22,-46),
+  contact:()=>P(-7,12,18,0,1,0)
+ };
+ const anchors=Object.keys(poses).map(id=>({id,el:$(id)})).filter(a=>a.el);
+ const cur={p:new T.Vector3(),t:new T.Vector3()};let first=true;
+ const target=()=>{const mid=innerHeight*0.5;let a=anchors[0],b=anchors[0],k=0;const c=anchors.map(x=>{const r=x.el.getBoundingClientRect();return r.top+r.height/2;});
+  if(c[0]>=mid){a=b=anchors[0];}else if(c.at(-1)<=mid){a=b=anchors.at(-1);}else{for(let i=0;i<anchors.length-1;i++){if(c.at(i)<=mid&&c.at(i+1)>mid){a=anchors.at(i);b=anchors.at(i+1);k=(mid-c.at(i))/(c.at(i+1)-c.at(i));break;}}}
+  k=k*k*(3-2*k);const A=poses[a.id](),B=poses[b.id]();return {p:A.p.lerp(B.p,k),t:A.t.lerp(B.t,k)};};
+ /* interaction */
+ let mx=0,my=0,drag=false,lastX=0,downX=0,spin=0,rotY=0,boost=0;const waves=[];
+ window.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;if(drag){const dx=e.clientX-lastX;lastX=e.clientX;spin=dx*0.004;rotY+=spin;}},{passive:true});
+ canvas.addEventListener('pointerdown',e=>{drag=true;lastX=downX=e.clientX;canvas.classList.add('drag');});
+ window.addEventListener('pointerup',e=>{if(!drag)return;drag=false;canvas.classList.remove('drag');if(Math.abs(e.clientX-downX)<6){const w=new T.Mesh(new T.RingGeometry(1,1.06,128),new T.MeshBasicMaterial({color:0xf3c46b,transparent:true,opacity:0.7,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}));w.rotation.x=-Math.PI/2;w.position.y=0.06;w.userData.t=0;world.add(w);waves.push(w);boost=1;}});
+ const lapEl=$('lap');
+ const clock=new T.Clock();let intro=reduce?1:0;
+ const draw=()=>{const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+  intro=Math.min(1,intro+dt/2.4);const e=1-(1-intro)**3;
+  kaaba.position.y=-2.6*(1-e);pmat.opacity=Math.min(1,Math.max(0,(intro-0.25)/0.75));
+  if(!reduce){boost*=0.97;const s2=1+boost*3;for(let i=0;i<N;i++){ang[i]+=spd[i]*dt*s2;pos[i*3]=Math.cos(ang[i])*rad[i];pos[i*3+2]=-Math.sin(ang[i])*rad[i];}pgeo.attributes.position.needsUpdate=true;
+   gAng+=0.32*dt*s2;guide.position.set(Math.cos(gAng)*3.1,0.35,-Math.sin(gAng)*3.1);if(lapEl){const lap=Math.floor(gAng/(Math.PI*2))%7+1;if(lapEl.textContent!==String(lap))lapEl.textContent=lap;}
+   for(let i=0;i<L;i++){lp[i*3+1]+=lv[i]*dt;if(lp[i*3+1]>18)lp[i*3+1]=0;}lanGeo.attributes.position.needsUpdate=true;
+   if(!drag){spin*=0.95;rotY+=spin;}}
+  world.rotation.y=rotY;
+  for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.userData.t+=dt;const k=w.userData.t/2.6;w.scale.setScalar(1+k*10);w.material.opacity=0.7*(1-k);if(k>=1){world.remove(w);w.geometry.dispose();w.material.dispose();waves.splice(i,1);}}
+  for(const b of beams){b.material.uniforms.o.value=b.userData.o*(0.85+0.15*Math.sin(t*0.5+b.userData.ph))*e;}
+  dome.material.opacity=0.2+0.03*Math.sin(t*0.5)+boost*0.15;kGlow.material.opacity=(0.26+0.06*Math.sin(t*0.9))*e;towerHalo.scale.setScalar(8+Math.sin(t*1.6)*0.8);
+  kmat.emissiveIntensity=0.45+0.15*Math.sin(t*0.6);
+  if(!reduce){for(let i=0;i<D;i++){dp[i*3+1]+=0.12*dt;dp[i*3]+=Math.sin(t*0.3+dv[i])*0.004;if(dp[i*3+1]>14)dp[i*3+1]=0;}dGeo.attributes.position.needsUpdate=true;dMat.opacity=0.35+0.1*Math.sin(t*1.2);
+}
+  stars.rotation.y=t*0.003;warm.intensity=2.1+Math.sin(t*0.6)*0.1+boost*1.2;beacon.scale.setScalar(1+Math.sin(t*1.6)*0.12);
+  const goal=target();const f=first||reduce?1:1-Math.pow(0.0015,dt);first=false;cur.p.lerp(goal.p,f);cur.t.lerp(goal.t,f);
+  camera.position.copy(cur.p);camera.position.x+=reduce?0:(mx*1.4+Math.sin(t*0.1)*0.5);camera.position.y+=reduce?0:-my*0.6;camera.position.z+=(1-e)*7;camera.lookAt(cur.t);
+  if(composer)composer.render();else renderer.render(scene,camera);};
+ for(let i=0;i<N;i++){pos[i*3]=Math.cos(ang[i])*rad[i];pos[i*3+2]=-Math.sin(ang[i])*rad[i];}
+ let raf=0;
+ if(reduce){const still=()=>{intro=1;draw();};window.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(still);},{passive:true});window.addEventListener('resize',still);still();}
+ else{const loop=()=>{if(!document.hidden)draw();raf=requestAnimationFrame(loop);};loop();}
+ document.body.classList.add('has3d');
+}catch(err){canvas.style.display='none';}}
+
+}
+</script>
+</body>
+</html>
