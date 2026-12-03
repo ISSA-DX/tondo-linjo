@@ -345,6 +345,32 @@ a.pill{text-decoration:none;cursor:pointer;white-space:nowrap}a.pill:hover{backg
 #waf{position:fixed;left:18px;bottom:18px;z-index:25;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:transform .25s}
 #waf:hover{transform:translateY(-3px)}
 @media(max-width:700px){.modes{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.why svg{display:none}#waf span{display:none}#waf{padding:14px}}
+
+/* ——— Finition : espacement, lisibilité, mobile ——— */
+body{line-height:1.65}
+.band{padding-block:clamp(64px,8vw,112px)}
+.lead{margin-top:16px;line-height:1.7}
+.wrap h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--gold);margin-top:18px}
+.hero-copy{padding-bottom:clamp(48px,9vh,96px)}
+.hero .source-note{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.btn{min-height:52px;padding:0 26px}
+.btn.gold{box-shadow:0 10px 24px -12px rgba(201,162,74,.55)}
+.offer,.calc,.panel,form,.dates-venir{box-shadow:0 18px 40px -30px rgba(7,26,19,.35)}
+.offers{margin-top:32px}
+.calc{margin-top:48px}
+.dates-venir{border-top:3px solid var(--gold)}
+.foot{align-items:flex-start;gap:32px}
+.foot p{line-height:1.6}
+@media(max-width:960px){.two{gap:40px}.dias{gap:32px}}
+@media(max-width:600px){
+  .hero{min-height:760px;padding-top:200px}
+  .hero h1{font-size:31px}
+  .cta .btn{flex:1 1 100%}
+  .offer{padding:22px}
+  .result .wa{width:100%}
+  #waf{left:12px;bottom:12px}
+  #top{right:12px;bottom:12px}
+}
 </style>
 </head>
 <body>
