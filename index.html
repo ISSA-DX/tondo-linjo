@@ -397,6 +397,58 @@ body{line-height:1.65}
 .sum li b{color:#ffe2a3}
 .sum .empty{color:#c3cbbf}
 @media(max-width:700px){.when-grid{grid-template-columns:1fr}}
+
+/* ——— Devis repensé : le chemin du pèlerin + billet de voyage ——— */
+.calc.devis-new{position:relative;overflow:hidden}
+.calc.devis-new::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,transparent,#C9A24A 20%,#ffe39a 50%,#C9A24A 80%,transparent);pointer-events:none}
+.devis-head{grid-column:1/-1;text-align:center;padding:8px 0 2px}
+.devis-head .ar{font-size:26px}
+.devis-head h3{font-size:clamp(24px,2.8vw,32px)}
+.devis-head p{color:var(--soft);max-width:64ch;margin:8px auto 0}
+.path-rail{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.path-rail span{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13.5px;font-weight:600;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:8px 6px}
+.path-rail span i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:13px;flex:none}
+.path-rail span.done{color:var(--ink);border-style:solid;border-color:var(--gold)}
+.path-rail span.done i{background:var(--gold);color:#0b1f17}
+.path-rail span.now{color:var(--ink);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.step-card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px 58px;background:var(--bg);position:relative}
+.step-card .step-num{position:absolute;left:14px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-family:Cinzel,serif;font-weight:700;display:grid;place-items:center;font-size:16px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.step-card.next{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
+.field.step-card{margin-top:14px}
+.field.step-card>span{font-size:16px}
+.budget-box{border:2px solid var(--gold);border-radius:16px;padding:18px 18px 16px 58px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 10%,var(--bg)),var(--bg) 60%);margin-top:14px;position:relative}
+.budget-box .step-num{position:absolute;left:14px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-family:Cinzel,serif;font-weight:700;display:grid;place-items:center;font-size:16px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.budget-box .btitle{display:block;font-size:16px;font-weight:600}
+.budget-box .btitle small{display:block;font-weight:400;font-size:13.5px;color:var(--soft);margin-top:2px}
+.budget-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.budget-row input{flex:1;min-width:0;min-height:52px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--ink);font:600 20px Jost,sans-serif;padding:0 14px;text-align:right;font-variant-numeric:tabular-nums}
+.budget-row .cur{font-weight:600;color:var(--gold2);white-space:nowrap}
+.budget-box input[type=range]{width:100%;accent-color:var(--gold);margin:16px 0 4px}
+.budget-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gauge{margin-top:14px}
+.gauge i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.gauge b{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.gauge.low b{background:#c0392b}
+.gauge.ok b{background:linear-gradient(90deg,#C9A24A,#1f8a4c)}
+.gauge span{font-size:13.5px;color:var(--soft)}
+.budget-alert{display:none;margin-top:12px;border:1px solid #c0392b;border-radius:12px;padding:12px 14px;background:color-mix(in srgb,#c0392b 8%,var(--bg));font-size:15px}
+.budget-alert.show{display:block}
+.budget-alert b{color:#c0392b}
+.budget-alert ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+.budget-ok{display:none;margin-top:12px;border:1px solid #1f8a4c;border-radius:12px;padding:10px 14px;color:#1f8a4c;font-weight:600;font-size:15px}
+.budget-ok.show{display:block}
+.result.ticket{border-radius:18px}
+.ticket-head{border-bottom:2px dashed rgba(201,162,74,.6);padding-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ticket-head b{letter-spacing:.14em;font-size:13px;color:var(--gold)}
+.ticket-note{font-size:14.5px;color:#ffe2a3;min-height:1.4em}
+.btn.disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn.disabled:hover{transform:none}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.soc{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,74,.55);display:grid;place-items:center;color:var(--gold);text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.soc:hover{background:var(--gold);color:#0b1f17;transform:translateY(-2px)}
+.soc.off{opacity:.55;cursor:default}
+.soc.off:hover{background:none;color:var(--gold);transform:none}
+@media(max-width:700px){.path-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.step-card,.budget-box{padding-left:52px}}
 </style>
 </head>
 <body>
@@ -449,13 +501,17 @@ body{line-height:1.65}
       <a class="btn gold" href="#devis">Recevoir mon devis</a>
     </div>
 
-    <div class="calc rv" id="devis">
-      <div>
+    <div class="calc rv devis-new" id="devis">
+      <div class="devis-head">
+        <div class="ar" lang="ar">لبيك اللهم عمرة</div>
         <h3>Votre devis en 4 questions</h3>
-        <p class="muted">Gratuit et sans engagement. Un conseiller vous envoie votre devis daté sous 24 h, sur WhatsApp ou par téléphone.</p>
-        <div class="field" data-step="qui"><span>1. Pour qui est cette Omra ?<small>Choisissez la carte qui vous ressemble.</small></span><div class="chips" id="qQui"></div></div>
-        <div class="field" data-step="mode"><span>2. Comment voulez-vous partir ?<small>Groupe accompagné, seul à vos dates, avec ou sans Médine.</small></span><div class="chips" id="qMode"></div></div>
-        <div class="field" data-step="quand"><span>3. Quand souhaitez-vous partir ?<small>Soyez précis : mois grégorien et/ou période hégirienne, puis l’horizon.</small></span>
+        <p>Suivez le chemin : quatre étapes, un billet, et votre budget en main. Gratuit et sans engagement — un conseiller vous envoie votre devis daté sous 24 h, sur WhatsApp ou par téléphone.</p>
+      </div>
+      <div class="path-rail" id="pathRail" aria-hidden="true"><span data-s="qui"><i>1</i>Pour qui</span><span data-s="mode"><i>2</i>Départ</span><span data-s="quand"><i>3</i>Quand</span><span data-s="niv"><i>4</i>Confort</span></div>
+      <div>
+        <div class="field step-card" data-step="qui"><span class="step-num" aria-hidden="true">1</span><span>1. Pour qui est cette Omra ?<small>Choisissez la carte qui vous ressemble.</small></span><div class="chips" id="qQui"></div></div>
+        <div class="field step-card" data-step="mode"><span class="step-num" aria-hidden="true">2</span><span>2. Comment voulez-vous partir ?<small>Groupe accompagné, seul à vos dates, avec ou sans Médine.</small></span><div class="chips" id="qMode"></div></div>
+        <div class="field step-card" data-step="quand"><span class="step-num" aria-hidden="true">3</span><span>3. Quand souhaitez-vous partir ?<small>Soyez précis : mois grégorien et/ou période hégirienne, puis l’horizon.</small></span>
           <div class="when-grid">
             <div><label class="mini" for="qMois">Mois (calendrier grégorien)</label><select id="qMois"><option value="">Choisir un mois…</option><option>Janvier</option><option>Février</option><option>Mars</option><option>Avril</option><option>Mai</option><option>Juin</option><option>Juillet</option><option>Août</option><option>Septembre</option><option>Octobre</option><option>Novembre</option><option>Décembre</option><option value="ns">Je ne sais pas encore</option></select></div>
             <div><span class="mini">Période (calendrier hégirien)</span><div class="chips" id="qQuand"></div></div>
@@ -464,24 +520,39 @@ body{line-height:1.65}
           <div class="chips" id="qHorizon"></div>
           <div class="date-row"><label class="mini" for="qDate">Date souhaitée, si vous la connaissez (facultatif)</label><input type="date" id="qDate"></div>
         </div>
-        <div class="field" data-step="niv"><span>4. Quel niveau de confort ?<small>Pas de prix affiché : le devis est calculé pour vos dates.</small></span><div class="chips" id="qNiv"></div><p class="qdesc" id="dNiv">Choisissez un niveau : la description s’affiche ici.</p></div>
-        <div class="field"><span>Précisez encore, pour un conseil vraiment sur mesure<small>Facultatif — chaque réponse affine notre recommandation.</small></span>
+        <div class="field step-card" data-step="niv"><span class="step-num" aria-hidden="true">4</span><span>4. Quel niveau de confort ?<small>Pas de prix affiché : le devis est calculé pour vos dates.</small></span><div class="chips" id="qNiv"></div><p class="qdesc" id="dNiv">Choisissez un niveau : la description s’affiche ici.</p></div>
+        <div class="field step-card"><span>Précisez encore, pour un conseil vraiment sur mesure<small>Facultatif — chaque réponse affine notre recommandation.</small></span>
           <div class="qsub">Première Omra ?</div><div class="chips" id="qFirst"></div>
           <div class="qsub">Une encadrante dans le groupe ?</div><div class="chips" id="qFemme"></div>
-          <div class="qsub">Votre budget</div><div class="chips" id="qBudget"></div>
+        </div>
+        <div class="budget-box" id="budgetBox">
+          <span class="step-num" aria-hidden="true">5</span>
+          <span class="btitle">Votre budget par pèlerin<small>Minimum : 1 590 000 FCFA — le devis reste calculé selon vos dates et la saison.</small></span>
+          <div class="budget-row"><input id="qBudgetInput" type="text" inputmode="numeric" autocomplete="off" placeholder="1 590 000" aria-label="Votre budget par pèlerin en FCFA" aria-describedby="bTxt"><span class="cur">FCFA</span></div>
+          <input type="range" id="qBudgetRange" min="0" max="5000000" step="50000" value="0" aria-label="Budget par pèlerin, curseur">
+          <div class="budget-chips" id="qBudgetChips">
+            <button type="button" class="chip" data-amt="1590000">1 590 000</button>
+            <button type="button" class="chip" data-amt="1900000">1 900 000</button>
+            <button type="button" class="chip" data-amt="2500000">2 500 000</button>
+          </div>
+          <div class="gauge" id="bGauge"><i><b id="bFill"></b></i><span id="bTxt">Minimum : 1 590 000 FCFA par pèlerin</span></div>
+          <p class="budget-ok" id="bOk" role="status"></p>
+          <div class="budget-alert" id="bAlert" role="alert"></div>
         </div>
         <div class="field" style="display:flex;flex-wrap:wrap;gap:24px">
           <div><span style="display:block;font-size:15px;font-weight:500;margin-bottom:8px">Nombre de pèlerins</span><div class="step-in"><button type="button" data-k="nb" data-d="-1" aria-label="Un pèlerin de moins">−</button><output id="oNb">1</output><button type="button" data-k="nb" data-d="1" aria-label="Un pèlerin de plus">+</button></div></div>
         </div>
         <label class="tog" for="qAbroad"><input type="checkbox" id="qAbroad"> Je vis à l'étranger (paiement et suivi à distance)</label>
       </div>
-      <div class="result" aria-live="polite">
+      <div class="result ticket" aria-live="polite">
+        <div class="ticket-head"><b>Votre billet — Tondo Linjo</b><span aria-hidden="true">✦</span></div>
         <div class="prog"><i><b id="pFill"></b></i><span id="pTxt">Demande complète à 0 %</span></div>
         <div class="steps" id="qSteps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <span class="kicker">Notre conseil pour vous</span>
         <div class="reco" id="rReco">Répondez aux questions</div>
         <p class="rwhy" id="rWhy">Nous vous orientons vers la formule qui vous correspond, puis nous calculons votre prix aux dates choisies.</p>
         <ul class="rlist" id="rList"></ul>
+        <p class="ticket-note" id="bState"></p>
         <div class="sum" id="rSumBox"><h4>Votre demande</h4><ul id="rSum"><li class="empty">Répondez aux questions : votre demande s’affiche ici, prête à envoyer.</li></ul></div>
         <div class="perks"><span>✓ Devis daté sous 24 h</span><span>✓ Paiement en 3 fois</span><span>✓ Sans engagement</span></div>
         <a class="btn gold wa" id="rWa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Recevoir mon devis sur WhatsApp</a>
@@ -618,6 +689,14 @@ body{line-height:1.65}
       <p style="margin:0 0 4px">WhatsApp : numéro à venir</p>
       <p style="margin:0 0 4px">Adresse à Bamako : à venir</p>
       <p style="margin:0">Réseaux sociaux : @tondolinjo</p>
+      <div class="socials" aria-label="Tondo Linjo sur les réseaux sociaux">
+        <a class="soc" href="https://www.facebook.com/tondolinjo" target="_blank" rel="noopener" aria-label="Facebook — @tondolinjo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></a>
+        <a class="soc" href="https://www.tiktok.com/@tondolinjo" target="_blank" rel="noopener" aria-label="TikTok — @tondolinjo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 6.9a4.9 4.9 0 0 1-3.6-4.4V2h-3.3v13.3a2.8 2.8 0 1 1-1.9-2.7V9.1a6.1 6.1 0 1 0 5.2 6V8.7a8.2 8.2 0 0 0 4.7 1.5V6.9h-1.1z"/></svg></a>
+        <a class="soc" href="https://www.instagram.com/tondolinjo" target="_blank" rel="noopener" aria-label="Instagram — @tondolinjo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/></svg></a>
+        <a class="soc" href="https://x.com/tondolinjo" target="_blank" rel="noopener" aria-label="X — @tondolinjo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5 10.9 12 4.3 20.5h2.6l5.3-6.8 4.4 6.8H20l-7.2-8.9 6.3-8.1h-2.6l-4.8 6.2-4-6.2H4z"/></svg></a>
+        <a class="soc" href="https://www.snapchat.com/add/tondolinjo" target="_blank" rel="noopener" aria-label="Snapchat — @tondolinjo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c2.9 0 5 2.3 5 5.2 0 1.2.5 2 1.4 2.4.9.4 1.6 1 1.6 1.8 0 .9-1.2 1.3-2.3 1-.4 1.6-1.7 2.5-3.2 2.5-.5 1.3-1.6 2-2.5 2s-2-.7-2.5-2c-1.5 0-2.8-.9-3.2-2.5-1.1.3-2.3-.1-2.3-1 0-.8.7-1.4 1.6-1.8.9-.4 1.4-1.2 1.4-2.4C7 4.3 9.1 2 12 2z"/></svg></a>
+        <span class="soc off" title="WhatsApp : numéro à venir" aria-label="WhatsApp — numéro à venir"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
+      </div>
     </div>
     <span>Agence de voyages Omra · Bamako, Mali</span>
     <span>© 2026 TONDO LINJO</span>
@@ -663,7 +742,7 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mo
 renderOffers();
 
 /* Devis en 4 questions — interactif et précis */
-const q={qui:null,mode:null,quand:null,niv:null,nb:1,mois:'',horizon:null,date:'',first:null,femme:null,budget:null};
+const q={qui:null,mode:null,quand:null,niv:null,nb:1,mois:'',horizon:null,date:'',first:null,femme:null,budgetAmt:null};
 const opts={
  qui:[['moi','Moi seul(e)'],['couple','Moi et mon conjoint'],['famille','En famille'],['groupe','En groupe'],['parent','Offrir à un parent'],['autre','Autre / à préciser']],
  mode:[['groupe','Groupe accompagné'],['individuel','Individuel, à mes dates'],['simple','Sans Médine'],['medine','Avec Médine']],
@@ -672,10 +751,9 @@ const opts={
 const extraOpts={
  horizon:[['mois','Dans le mois'],['1-3','Dans 1 à 3 mois'],['3-6','Dans 3 à 6 mois'],['6+','Plus de 6 mois']],
  first:[['oui','Oui, première fois'],['non','Non, déjà fait']],
- femme:[['oui','Oui'],['non','Non'],['peu','Peu importe']],
- budget:[['limite','Budget limité'],['confortable','Budget confortable']]};
+ femme:[['oui','Oui'],['non','Non'],['peu','Peu importe']]};
 const NIVD={essentielle:'Essentiel — hôtels 3★, l’essentiel sans superflu, chambre partagée possible.',confort:'Confort — hôtels 4★ proches du Haram, le meilleur équilibre.',premium:'Premium — hôtels 5★ face au Haram, tout confort.',conseil:'Vous hésitez ? Nous vous conseillons après un appel, selon vos dates et votre budget.'};
-const ids={qui:'qQui',mode:'qMode',quand:'qQuand',niv:'qNiv',horizon:'qHorizon',first:'qFirst',femme:'qFemme',budget:'qBudget'};
+const ids={qui:'qQui',mode:'qMode',quand:'qQuand',niv:'qNiv',horizon:'qHorizon',first:'qFirst',femme:'qFemme'};
 const allOpts={...opts,...extraOpts};
 const mkChips=(id,key)=>{$(id).innerHTML=allOpts[key].map(o=>`<button type="button" class="chip" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('');$(id).querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{q[key]=b.dataset.v;renderQuiz();}));};
 Object.keys(ids).forEach(k=>mkChips(ids[k],k));
@@ -683,6 +761,29 @@ document.querySelectorAll('.step-in button').forEach(b=>b.addEventListener('clic
 $('qAbroad').addEventListener('change',()=>renderQuiz());
 $('qMois').addEventListener('change',e=>{q.mois=e.target.value;renderQuiz();});
 $('qDate').addEventListener('change',e=>{q.date=e.target.value;renderQuiz();});
+/* Budget : saisie libre, minimum 1 590 000 FCFA par pèlerin (seuil donné par Issa) */
+const BMIN=1590000,BMAX=5000000;
+const parseAmt=s=>{const d=String(s||'').replace(/\D/g,'');if(!d)return null;const n=parseInt(d,10);return Number.isFinite(n)?n:null;};
+const budgetState=()=>q.budgetAmt==null?'empty':(q.budgetAmt<BMIN?'low':'ok');
+function updateBudgetUI(){
+ const amt=q.budgetAmt,state=budgetState(),box=$('budgetBox'),fill=$('bFill'),txt=$('bTxt'),al=$('bAlert'),okEl=$('bOk'),gauge=$('bGauge'),note=$('bState');
+ const missing=state==='low'?BMIN-amt:0;
+ gauge.classList.toggle('low',state==='low');gauge.classList.toggle('ok',state==='ok');
+ fill.style.width=amt==null?'0%':Math.min(100,Math.round(amt/BMIN*100))+'%';
+ if(state==='empty'){txt.textContent='Minimum : 1 590 000 FCFA par pèlerin';al.classList.remove('show');okEl.classList.remove('show');box.classList.remove('low','ok');note.textContent='Indiquez votre budget par pèlerin pour débloquer l’envoi WhatsApp.';}
+ else if(state==='low'){txt.textContent='Budget insuffisant : il vous manque '+fmt(missing)+' FCFA par pèlerin';
+  al.innerHTML='<b>Budget insuffisant.</b> Le minimum est de 1 590 000 FCFA par pèlerin : il vous manque <b>'+fmt(missing)+' FCFA par pèlerin</b>'+(q.nb>1?' (soit '+fmt(missing*q.nb)+' FCFA pour '+q.nb+' pèlerins)':'')+'. Voici ce que vous pouvez faire :<ul><li>Compléter votre budget jusqu’au minimum, ou épargner chaque mois (tontine Omra).</li><li>Choisir la formule <b>Groupe Essentielle</b>, la plus économique.</li><li>Choisir une <b>Omra simple, sans Médine</b> : plus courte et plus simple.</li><li>Partir en <b>basse saison</b> : période plus calme après l’Aïd, Muharram ou Safar.</li><li><b>Payer en 3 fois</b> et faire une pré-inscription gratuite : un conseiller vous rappelle pour un plan sur mesure.</li></ul>';
+  al.classList.add('show');okEl.classList.remove('show');box.classList.add('low');box.classList.remove('ok');note.textContent='Budget insuffisant : complétez-le ou demandez à être rappelé — un conseiller vous aidera.';}
+ else{txt.textContent='Budget suffisant : '+fmt(amt)+' FCFA par pèlerin'+(q.nb>1?' — soit '+fmt(amt*q.nb)+' FCFA pour '+q.nb+' pèlerins':'');
+  okEl.textContent='✓ Budget suffisant : '+fmt(amt)+' FCFA par pèlerin.'+(amt>20000000?' Un conseiller vous appellera pour affiner votre devis.':'');okEl.classList.add('show');al.classList.remove('show');box.classList.add('ok');box.classList.remove('low');note.textContent='Votre budget est suffisant : envoyez votre demande sur WhatsApp.';}
+}
+const bInput=$('qBudgetInput'),bRange=$('qBudgetRange');
+bInput.addEventListener('input',()=>{q.budgetAmt=parseAmt(bInput.value);if(q.budgetAmt!=null)bRange.value=Math.min(q.budgetAmt,BMAX);renderQuiz();});
+bInput.addEventListener('blur',()=>{if(q.budgetAmt!=null)bInput.value=fmt(q.budgetAmt);});
+bRange.addEventListener('input',()=>{const n=+bRange.value;q.budgetAmt=n>0?n:null;bInput.value=n>0?fmt(n):'';renderQuiz();});
+document.querySelectorAll('#qBudgetChips .chip').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.amt;q.budgetAmt=n;bInput.value=fmt(n);bRange.value=Math.min(n,BMAX);renderQuiz();}));
+$('rWa').addEventListener('click',e=>{if(budgetState()!=='ok'){e.preventDefault();updateBudgetUI();$('budgetBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});bInput.focus();}});
+
 const lab=(k,v)=>((allOpts[k]||[]).find(o=>o[0]===v)||[,''])[1];
 const NIV={essentielle:'Essentielle',confort:'Confort',premium:'Premium'};
 function advise(){
@@ -705,6 +806,7 @@ function renderQuiz(){
  const order=['qui','mode','quand','niv'], next=order.find(k=>!q[k]);
  document.querySelectorAll('.field[data-step]').forEach(f=>f.classList.toggle('next',f.dataset.step===next));
  $('dNiv').innerHTML=q.niv?`<b>${NIV[q.niv]||'Conseil personnalisé'} :</b> ${NIVD[q.niv]||''}`:'Choisissez un niveau : la description s’affiche ici.';
+ document.querySelectorAll('#pathRail span').forEach(sp=>{const k=sp.dataset.s;sp.classList.toggle('done',!!q[k]);sp.classList.toggle('now',next===k);});
  if(!done){$('rReco').textContent='Répondez aux questions';$('rWhy').textContent='Nous vous orientons vers la formule qui vous correspond, puis nous calculons votre prix aux dates choisies.';$('rList').innerHTML='';}
  else{const a=advise();$('rReco').textContent=a.r;$('rWhy').textContent=a.w;
   const extra=[];if(q.quand==='ramadan')extra.push('Ramadan : les places partent vite, demandez votre devis au moins 3 mois avant');else if(q.quand==='rajab'||q.quand==='chaabane')extra.push('Haute saison : réservez tôt pour garder le meilleur hôtel');else if(q.quand==='chawwal')extra.push('Période plus calme après l’Aïd : bon moment pour un premier voyage');if(q.femme==='oui')extra.push('Une encadrante sera présente dans votre groupe');if(q.first==='oui')extra.push('Première Omra : trois séances de préparation en bambara et en français');if($('qAbroad').checked)extra.push('Contrat et paiement à distance, appels vidéo de suivi');
@@ -721,12 +823,16 @@ function renderQuiz(){
  sum.push(['Pèlerins',String(q.nb)]);
  if(q.first)sum.push(['Première Omra',lab('first',q.first)]);
  if(q.femme)sum.push(['Encadrante',lab('femme',q.femme)]);
- if(q.budget)sum.push(['Budget',lab('budget',q.budget)]);
+ if(q.budgetAmt!=null){sum.push(['Budget par pèlerin',fmt(q.budgetAmt)+' FCFA']);sum.push(['Budget total ('+q.nb+' pèlerin'+(q.nb>1?'s':'')+')',fmt(q.budgetAmt*q.nb)+' FCFA']);sum.push(['Minimum par pèlerin','1 590 000 FCFA']);}
  if($('qAbroad').checked)sum.push(['Situation','Vit à l’étranger']);
  $('rSum').innerHTML=sum.length?sum.map(x=>`<li><b>${x[0]} :</b> ${x[1]}</li>`).join(''):'<li class="empty">Répondez aux questions : votre demande s’affiche ici, prête à envoyer.</li>';
- const parts=[q.qui&&lab('qui',q.qui).toLowerCase(),q.mode&&lab('mode',q.mode).toLowerCase(),q.quand&&('période : '+lab('quand',q.quand).toLowerCase()),q.mois&&q.mois!=='ns'&&('mois : '+q.mois.toLowerCase()),q.horizon&&('horizon : '+lab('horizon',q.horizon).toLowerCase()),q.date&&('date souhaitée : '+q.date),q.niv&&('niveau : '+lab('niv',q.niv).toLowerCase()),q.first&&('première Omra : '+lab('first',q.first).toLowerCase()),q.femme&&('encadrante : '+lab('femme',q.femme).toLowerCase()),q.budget&&('budget : '+lab('budget',q.budget).toLowerCase())].filter(Boolean);
+ const parts=[q.qui&&lab('qui',q.qui).toLowerCase(),q.mode&&lab('mode',q.mode).toLowerCase(),q.quand&&('période : '+lab('quand',q.quand).toLowerCase()),q.mois&&q.mois!=='ns'&&('mois : '+q.mois.toLowerCase()),q.horizon&&('horizon : '+lab('horizon',q.horizon).toLowerCase()),q.date&&('date souhaitée : '+q.date),q.niv&&('niveau : '+lab('niv',q.niv).toLowerCase()),q.first&&('première Omra : '+lab('first',q.first).toLowerCase()),q.femme&&('encadrante : '+lab('femme',q.femme).toLowerCase()),q.budgetAmt!=null&&('budget : '+fmt(q.budgetAmt)+' FCFA par pèlerin')].filter(Boolean);
  const msg=`Salam TONDO LINJO, je souhaite recevoir un devis pour une Omra. ${parts.length?parts.join(', ')+'. ':''}Nombre de pèlerins : ${q.nb}.${$('qAbroad').checked?' Je vis à l’étranger.':''}${done?' Formule conseillée par le site : '+advise().r+'.':''}`;
- $('rWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ const budgetOK=q.budgetAmt!=null&&q.budgetAmt>=BMIN;
+ $('rWa').href=budgetOK?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:'#devis';
+ $('rWa').classList.toggle('disabled',!budgetOK);
+ $('rWa').setAttribute('aria-disabled',String(!budgetOK));
+ updateBudgetUI();
  $('f-nb').value=q.nb;$('f-msg').value=parts.length?('Ma demande : '+parts.join(', ')+'.'):'';$('f-msg').dispatchEvent(new Event('input'));
 }
 renderQuiz();
