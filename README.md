@@ -1,3 +1,16 @@
+# Tondo Linjo
+
+**French-language Umrah agency website — scenario-based offers, validated quote flow and a three.js scene, published with GitHub Pages.**
+
+Tondo Linjo (« La Source » in Songhai) is an Umrah service agency based in Bamako, Mali. The website presents support scenarios for different pilgrims and guides visitors through a short quote request without publishing fixed prices, because travel, hotel and food costs vary by season.
+
+**My role:** website design and development.  
+**Stack:** HTML, CSS, JavaScript, three.js, GitHub Pages.  
+**Status:** pre-launch showcase. Real contact details, address and departure information must be added before launch.  
+**Live site:** https://issa-dx.github.io/tondo-linjo/
+
+---
+
 # TONDO LINJO — Agence Omra, Bamako
 
 Site web de TONDO LINJO (« La Source » en songhaï), agence de voyages Omra basée à Bamako, Mali.
